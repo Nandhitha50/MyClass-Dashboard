@@ -1,0 +1,15 @@
+node_modules/
+
+# Local runtime data
+database.db
+database.db-*
+ourapp.db
+uploads/*
+!uploads/.gitkeep
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+*.log

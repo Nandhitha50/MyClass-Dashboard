@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sign Up – MyClass</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class'}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+*{font-family:'Poppins',sans-serif}
+body{background:linear-gradient(135deg,#1e3a5f 0%,#1d4ed8 50%,#4f46e5 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
+</style>
+</head>
+<body>
+<div class="w-full max-w-lg">
+  <div class="bg-white rounded-2xl shadow-2xl p-8">
+    <div class="text-center mb-6">
+      <div class="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-3"><i class="fas fa-user-plus text-white text-xl"></i></div>
+      <h1 class="text-2xl font-bold text-gray-800">Create Account</h1>
+      <p class="text-gray-500 text-sm">Join MyClass today</p>
+    </div>
+    <% if(errors&&errors.length>0){ %><div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm mb-5 flex items-center gap-2"><i class="fas fa-exclamation-circle"></i><span><%= errors[0] %></span></div><% } %>
+    <form action="/signup" method="POST" class="space-y-3">
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Register Number *</label>
+          <input type="text" name="regnum" required placeholder="22CS001" class="w-full p-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+          <input type="text" name="sname" required placeholder="Your name" class="w-full p-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Branch *</label>
+          <input type="text" name="branch" required placeholder="CSE / ECE / MECH" class="w-full p-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Semester *</label>
+          <input type="number" name="semester" min="1" max="10" required placeholder="1–10" class="w-full p-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Batch</label>
+          <input type="number" name="batch" placeholder="2022" class="w-full p-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Mobile Number</label>
+          <input type="text" name="mobileno" placeholder="9876543210" class="w-full p-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+        <input type="email" name="email" placeholder="you@example.com" class="w-full p-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Password *</label>
+        <input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters" class="w-full p-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Account Type *</label>
+        <select name="type" required class="w-full p-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="student">Student</option>
+          <option value="faculty">Faculty</option>
+        </select>
+      </div>
+      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition text-sm mt-2">
+        <i class="fas fa-user-plus mr-2"></i>Create Account
+      </button>
+    </form>
+    <p class="text-center text-sm text-gray-500 mt-4">Already have an account? <a href="/login" class="text-blue-600 font-semibold hover:underline">Sign In</a></p>
+  </div>
+</div>
+</body>
+</html>

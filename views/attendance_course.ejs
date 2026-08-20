@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot" class="<%= user.dark_mode?'dark':'' %>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Attendance – MyClass</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class'}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+*{font-family:'Poppins',sans-serif;box-sizing:border-box}
+.nav-link{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:#374151;text-decoration:none;font-size:.8rem;transition:all .2s}
+.nav-link:hover,.nav-link.active{background:#dbeafe;color:#1d4ed8}
+.dark .nav-link{color:#94a3b8}
+.nav-section{font-size:.65rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.07em;padding:8px 10px 2px;margin-top:4px}
+.dark .nav-section{color:#475569}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}.blink{animation:blink 1.4s infinite}
+400;500;600;700&display=swap'); .dark .dark .progress-bar{transition:width .7s ease}
+</style>
+</head>
+<body class="bg-gray-100 dark:bg-slate-900 min-h-screen">
+
+<nav class="bg-blue-600 dark:bg-slate-800 px-4 py-3 text-white flex justify-between items-center shadow-md sticky top-0 z-50">
+  <a href="/collegedashboard1" class="text-base font-bold flex items-center gap-2"><i class="fas fa-chalkboard-teacher"></i> MyClass</a>
+  <div class="flex items-center gap-1.5">
+    <a href="/announcements" class="relative p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition">
+      <i class="fas fa-bell"></i>
+      <% if((user.unread_ann||0)>0){ %><span class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold blink"><%= user.unread_ann %></span><% } %>
+    </a>
+    <a href="/profile" class="p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition"><i class="fas fa-user-circle"></i></a>
+    <a href="/logout" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded-lg text-sm font-medium ml-1">Logout</a>
+  </div>
+</nav>
+
+<div class="flex flex-col md:flex-row">
+  <aside class="bg-white dark:bg-slate-800 w-full md:w-52 shadow-md border-r border-gray-100 dark:border-slate-700 p-3 flex flex-col gap-0.5 md:sticky md:top-[52px] md:h-[calc(100vh-52px)] md:overflow-y-auto flex-shrink-0">
+    <div class="text-center mb-3 pt-1">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-1.5 text-white font-bold shadow"><%= user.sname.charAt(0).toUpperCase() %></div>
+      <p class="font-bold text-gray-800 dark:text-slate-100 text-xs truncate px-1"><%= user.sname %></p>
+      <p class="text-xs text-gray-400 dark:text-slate-500"><%= user.branch %> · Sem <%= user.semester %></p>
+    </div>
+    <p class="nav-section">Main</p>
+    <a href="/collegedashboard1" class="nav-link"><i class="fas fa-home w-4 text-center"></i>Dashboard</a>
+    <a href="/announcements" class="nav-link"><i class="fas fa-bullhorn w-4 text-center"></i>Announcements<% if((user.unread_ann||0)>0){ %><span class="ml-auto bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full font-bold blink"><%= user.unread_ann %></span><% } %></a>
+    <p class="nav-section">Academics</p>
+    <a href="/assignment" class="nav-link"><i class="fas fa-tasks w-4 text-center"></i>Assignments</a>
+    <a href="/home_work" class="nav-link"><i class="fas fa-pen w-4 text-center"></i>Homework</a>
+    <a href="/notes" class="nav-link"><i class="fas fa-book w-4 text-center"></i>Notes</a>
+    <a href="/exams" class="nav-link"><i class="fas fa-file-alt w-4 text-center"></i>Exams</a>
+    <a href="/event" class="nav-link"><i class="fas fa-calendar-alt w-4 text-center"></i>Events</a>
+    <a href="/time_table" class="nav-link"><i class="fas fa-table w-4 text-center"></i>Timetable</a>
+    <p class="nav-section">My Progress</p>
+    <a href="/attendance" class="nav-link active"><i class="fas fa-calendar-check w-4 text-center text-green-500"></i>Attendance</a>
+    <a href="/marks" class="nav-link"><i class="fas fa-star-half-alt w-4 text-center text-purple-500"></i>Internal Marks</a>
+    <a href="/cgpa" class="nav-link"><i class="fas fa-chart-line w-4 text-center text-indigo-500"></i>CGPA</a>
+    <a href="/report" class="nav-link"><i class="fas fa-print w-4 text-center"></i>Report</a>
+    <p class="nav-section">More</p>
+    <a href="/my-submissions" class="nav-link"><i class="fas fa-upload w-4 text-center text-teal-500"></i>My Submissions</a>
+    <a href="/bookmarks" class="nav-link"><i class="fas fa-bookmark w-4 text-center text-yellow-500"></i>Bookmarks</a>
+    <a href="/leaderboard" class="nav-link"><i class="fas fa-trophy w-4 text-center text-amber-500"></i>Leaderboard</a>
+    <a href="/contact" class="nav-link"><i class="fas fa-address-book w-4 text-center"></i>Contact</a>
+    <a href="/profile" class="nav-link"><i class="fas fa-user-cog w-4 text-center"></i>Profile</a>
+  </aside>
+
+  <main class="flex-grow p-4 md:p-6 space-y-5 min-w-0">
+<div class="flex items-center gap-3 flex-wrap">
+      <a href="/attendance" class="text-blue-500 hover:text-blue-700 text-sm font-medium flex items-center gap-1"><i class="fas fa-arrow-left"></i> Back</a>
+      <h2 class="text-xl font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+        <i class="fas fa-users text-green-500"></i> <%= course.course_name %> — Student Attendance
+      </h2>
+      <span class="text-xs bg-gray-100 dark:bg-slate-700 text-gray-500 dark:text-slate-400 px-3 py-1 rounded-full"><%= course.course_code %> · <%= totalClasses %> classes held</span>
+    </div>
+
+    <% const below75 = students.filter(s=>totalClasses>0&&Math.round((s.attended/totalClasses)*100)<75); %>
+    <% if(below75.length>0){ %>
+    <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl px-5 py-3 text-sm text-red-700 dark:text-red-400 flex items-center gap-2">
+      <i class="fas fa-exclamation-triangle flex-shrink-0"></i>
+      <strong><%= below75.length %> student<%= below75.length!==1?'s':'' %></strong>&nbsp;below 75% attendance.
+    </div>
+    <% } %>
+
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 dark:bg-slate-700 text-gray-600 dark:text-slate-300 text-xs">
+          <tr>
+            <th class="px-4 py-3 text-left">#</th>
+            <th class="px-4 py-3 text-left">Student</th>
+            <th class="px-4 py-3 text-left">Reg No.</th>
+            <th class="px-4 py-3 text-center">Attended</th>
+            <th class="px-4 py-3 text-center">Total</th>
+            <th class="px-4 py-3 text-center">%</th>
+            <th class="px-4 py-3 text-left">Bar</th>
+            <th class="px-4 py-3 text-center">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-slate-700">
+          <% students.forEach((s,i)=>{ 
+            const pct = totalClasses>0 ? Math.round((s.attended/totalClasses)*100) : 0;
+            const barColor = pct>=75?'bg-green-500':pct>=65?'bg-yellow-400':'bg-red-500';
+          %>
+          <tr class="hover:bg-gray-50 dark:hover:bg-slate-700/50">
+            <td class="px-4 py-3 text-gray-400 dark:text-slate-500"><%= i+1 %></td>
+            <td class="px-4 py-3 font-medium text-gray-800 dark:text-slate-100"><%= s.sname %></td>
+            <td class="px-4 py-3 font-mono text-xs text-gray-500 dark:text-slate-400"><%= s.regnum %></td>
+            <td class="px-4 py-3 text-center font-bold text-blue-600 dark:text-blue-400"><%= s.attended %></td>
+            <td class="px-4 py-3 text-center text-gray-500 dark:text-slate-400"><%= totalClasses %></td>
+            <td class="px-4 py-3 text-center font-extrabold <%= pct>=75?'text-green-600':pct>=65?'text-yellow-500':'text-red-500' %>"><%= pct %>%</td>
+            <td class="px-4 py-3 w-28">
+              <div class="h-2 bg-gray-200 dark:bg-slate-600 rounded-full overflow-hidden">
+                <div class="h-full rounded-full progress-bar <%= barColor %>" style="width:<%= pct %>%"></div>
+              </div>
+            </td>
+            <td class="px-4 py-3 text-center">
+              <% if(pct>=75){ %>
+                <span class="bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 text-xs px-2 py-0.5 rounded-full font-semibold">OK</span>
+              <% } else { %>
+                <span class="bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 text-xs px-2 py-0.5 rounded-full font-semibold">LOW</span>
+              <% } %>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% if(students.length===0){ %>
+      <div class="text-center py-12 text-gray-400 dark:text-slate-500">
+        <i class="fas fa-users text-4xl mb-2 block text-gray-200 dark:text-slate-600"></i>
+        <p class="text-sm">No students found for this course.</p>
+      </div>
+      <% } %>
+    </div>
+  </main>
+</div>
+</body>
+</html>

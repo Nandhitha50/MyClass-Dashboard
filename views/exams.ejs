@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot" class="<%= user.dark_mode?'dark':'' %>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Exams – MyClass</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class'}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+*{font-family:'Poppins',sans-serif;box-sizing:border-box}
+.nav-link{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:#374151;text-decoration:none;font-size:.8rem;transition:all .2s}
+.nav-link:hover,.nav-link.active{background:#dbeafe;color:#1d4ed8}
+.dark .nav-link{color:#94a3b8}
+.nav-section{font-size:.65rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.07em;padding:8px 10px 2px;margin-top:4px}
+.dark .nav-section{color:#475569}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}.blink{animation:blink 1.4s infinite}
+400;500;600;700&display=swap'); .dark .dark .dark .dark .dark @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}.blink{animation:blink 1.2s infinite}
+</style>
+</head>
+<body class="bg-gray-100 dark:bg-slate-900 min-h-screen">
+
+<nav class="bg-blue-600 dark:bg-slate-800 px-4 py-3 text-white flex justify-between items-center shadow-md sticky top-0 z-50">
+  <a href="/collegedashboard1" class="text-base font-bold flex items-center gap-2"><i class="fas fa-chalkboard-teacher"></i> MyClass</a>
+  <div class="flex items-center gap-1.5">
+    <a href="/announcements" class="relative p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition">
+      <i class="fas fa-bell"></i>
+      <% if((user.unread_ann||0)>0){ %><span class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold blink"><%= user.unread_ann %></span><% } %>
+    </a>
+    <a href="/profile" class="p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition"><i class="fas fa-user-circle"></i></a>
+    <a href="/logout" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded-lg text-sm font-medium ml-1">Logout</a>
+  </div>
+</nav>
+
+<div class="flex flex-col md:flex-row">
+  <aside class="bg-white dark:bg-slate-800 w-full md:w-52 shadow-md border-r border-gray-100 dark:border-slate-700 p-3 flex flex-col gap-0.5 md:sticky md:top-[52px] md:h-[calc(100vh-52px)] md:overflow-y-auto flex-shrink-0">
+    <div class="text-center mb-3 pt-1">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-1.5 text-white font-bold shadow"><%= user.sname.charAt(0).toUpperCase() %></div>
+      <p class="font-bold text-gray-800 dark:text-slate-100 text-xs truncate px-1"><%= user.sname %></p>
+      <p class="text-xs text-gray-400 dark:text-slate-500"><%= user.branch %> · Sem <%= user.semester %></p>
+    </div>
+    <p class="nav-section">Main</p>
+    <a href="/collegedashboard1" class="nav-link"><i class="fas fa-home w-4 text-center"></i>Dashboard</a>
+    <a href="/announcements" class="nav-link"><i class="fas fa-bullhorn w-4 text-center"></i>Announcements<% if((user.unread_ann||0)>0){ %><span class="ml-auto bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full font-bold blink"><%= user.unread_ann %></span><% } %></a>
+    <p class="nav-section">Academics</p>
+    <a href="/assignment" class="nav-link"><i class="fas fa-tasks w-4 text-center"></i>Assignments</a>
+    <a href="/home_work" class="nav-link"><i class="fas fa-pen w-4 text-center"></i>Homework</a>
+    <a href="/notes" class="nav-link"><i class="fas fa-book w-4 text-center"></i>Notes</a>
+    <a href="/exams" class="nav-link active"><i class="fas fa-file-alt w-4 text-center"></i>Exams</a>
+    <a href="/event" class="nav-link"><i class="fas fa-calendar-alt w-4 text-center"></i>Events</a>
+    <a href="/time_table" class="nav-link"><i class="fas fa-table w-4 text-center"></i>Timetable</a>
+    <p class="nav-section">My Progress</p>
+    <a href="/attendance" class="nav-link"><i class="fas fa-calendar-check w-4 text-center text-green-500"></i>Attendance</a>
+    <a href="/marks" class="nav-link"><i class="fas fa-star-half-alt w-4 text-center text-purple-500"></i>Internal Marks</a>
+    <a href="/cgpa" class="nav-link"><i class="fas fa-chart-line w-4 text-center text-indigo-500"></i>CGPA</a>
+    <a href="/report" class="nav-link"><i class="fas fa-print w-4 text-center"></i>Report</a>
+    <p class="nav-section">More</p>
+    <a href="/my-submissions" class="nav-link"><i class="fas fa-upload w-4 text-center text-teal-500"></i>My Submissions</a>
+    <a href="/bookmarks" class="nav-link"><i class="fas fa-bookmark w-4 text-center text-yellow-500"></i>Bookmarks</a>
+    <a href="/leaderboard" class="nav-link"><i class="fas fa-trophy w-4 text-center text-amber-500"></i>Leaderboard</a>
+    <a href="/contact" class="nav-link"><i class="fas fa-address-book w-4 text-center"></i>Contact</a>
+    <a href="/profile" class="nav-link"><i class="fas fa-user-cog w-4 text-center"></i>Profile</a>
+  </aside>
+
+  <main class="flex-grow p-4 md:p-6 space-y-5 min-w-0">
+<div class="flex justify-between items-center flex-wrap gap-3">
+    <h2 class="text-2xl font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+      <i class="fas fa-file-alt text-red-500"></i> Exam Schedule
+    </h2>
+    <% if(user.type==='faculty'){ %>
+    <button onclick="document.getElementById('addForm').classList.toggle('hidden')" class="bg-red-500 hover:bg-red-600 text-white text-sm font-semibold px-4 py-2 rounded-xl flex items-center gap-2">
+      <i class="fas fa-plus"></i> Schedule Exam
+    </button>
+    <% } %>
+  </div>
+
+  <!-- Faculty: Add Exam Form -->
+  <% if(user.type==='faculty'){ %>
+  <div id="addForm" class="hidden bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-5 border border-red-100 dark:border-slate-700">
+    <h3 class="font-semibold text-red-600 mb-4">Schedule New Exam</h3>
+    <form action="/exams" method="POST" class="space-y-3">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Course Code</label>
+          <input type="text" name="course_code" required placeholder="CS301" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Course Name</label>
+          <input type="text" name="course_name" required placeholder="Operating Systems" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Exam Type</label>
+          <select name="exam_type" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+            <option>Internal Test 1</option>
+            <option>Internal Test 2</option>
+            <option>Internal Test 3</option>
+            <option>Model Exam</option>
+            <option>End Semester</option>
+            <option>Practical</option>
+            <option>Viva</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Exam Date</label>
+          <input type="date" name="exam_date" required class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Start Time</label>
+          <input type="time" name="start_time" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">End Time</label>
+          <input type="time" name="end_time" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Hall / Venue</label>
+          <input type="text" name="hall" placeholder="Hall A-101" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Max Marks</label>
+          <input type="number" name="max_marks" value="100" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Branch / Semester</label>
+          <div class="flex gap-1">
+            <input type="text" name="branch" value="<%= user.branch %>" placeholder="all" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+            <input type="text" name="semester" value="<%= user.semester %>" placeholder="all" class="w-16 p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+          </div>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Remarks</label>
+        <input type="text" name="remarks" placeholder="Syllabus, special instructions..." class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+      </div>
+      <div class="flex gap-2">
+        <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-xl text-sm">Schedule</button>
+        <button type="button" onclick="document.getElementById('addForm').classList.add('hidden')" class="bg-gray-400 hover:bg-gray-500 text-white font-semibold py-2 px-6 rounded-xl text-sm">Cancel</button>
+      </div>
+    </form>
+  </div>
+  <% } %>
+
+  <!-- Exam Cards -->
+  <% if(exams.length>0){ %>
+    <%
+      const upcoming = exams.filter(e=>e.exam_date>=today);
+      const past     = exams.filter(e=>e.exam_date<today);
+    %>
+    <% if(upcoming.length>0){ %>
+    <h3 class="font-bold text-gray-700 dark:text-slate-200 text-sm flex items-center gap-2"><i class="fas fa-clock text-red-500"></i> Upcoming</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <% upcoming.forEach(e=>{
+        const days=Math.ceil((new Date(e.exam_date)-new Date())/(864e5));
+        const urgent=days<=3;
+      %>
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 border-l-4 <%= urgent?'border-red-500':'border-orange-400' %>">
+        <div class="flex justify-between items-start mb-2">
+          <span class="text-xs font-bold px-2 py-0.5 rounded-full <%= urgent?'bg-red-100 text-red-700':'bg-orange-100 text-orange-700' %>"><%= e.exam_type %></span>
+          <span class="text-xs font-bold <%= urgent?'text-red-500 blink':'text-orange-500' %>"><%= days===0?'TODAY':days+'d' %></span>
+        </div>
+        <h4 class="font-bold text-gray-800 dark:text-slate-100 text-sm mt-1"><%= e.course_name %></h4>
+        <p class="text-xs text-gray-400 dark:text-slate-500"><%= e.course_code %></p>
+        <div class="mt-3 space-y-1 text-xs text-gray-600 dark:text-slate-300">
+          <p><i class="fas fa-calendar w-4 text-gray-400"></i> <%= e.exam_date %></p>
+          <% if(e.start_time){ %><p><i class="fas fa-clock w-4 text-gray-400"></i> <%= e.start_time %><% if(e.end_time){ %> – <%= e.end_time %><% } %></p><% } %>
+          <% if(e.hall){ %><p><i class="fas fa-map-marker-alt w-4 text-gray-400"></i> <%= e.hall %></p><% } %>
+          <p><i class="fas fa-star w-4 text-gray-400"></i> Max: <%= e.max_marks %> marks</p>
+          <% if(e.remarks){ %><p class="text-gray-500 italic"><i class="fas fa-info-circle w-4"></i> <%= e.remarks %></p><% } %>
+        </div>
+        <% if(user.type==='faculty'){ %>
+        <form action="/exams/delete/<%= e.id %>" method="POST" class="mt-3" onsubmit="return confirm('Delete?')">
+          <button class="text-xs text-red-400 hover:text-red-600"><i class="fas fa-trash mr-1"></i>Delete</button>
+        </form>
+        <% } %>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+    <% if(past.length>0){ %>
+    <details class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
+      <summary class="p-4 font-semibold text-gray-600 dark:text-slate-300 cursor-pointer flex items-center gap-2">
+        <i class="fas fa-history text-gray-400"></i> Past Exams (<%= past.length %>)
+      </summary>
+      <div class="px-4 pb-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <% past.forEach(e=>{ %>
+        <div class="bg-gray-50 dark:bg-slate-700/50 rounded-xl p-3 opacity-70">
+          <p class="font-semibold text-gray-700 dark:text-slate-200 text-sm"><%= e.course_name %></p>
+          <p class="text-xs text-gray-400"><%= e.exam_type %> · <%= e.exam_date %></p>
+          <% if(user.type==='faculty'){ %>
+          <form action="/exams/delete/<%= e.id %>" method="POST" class="mt-2" onsubmit="return confirm('Delete?')">
+            <button class="text-xs text-red-400 hover:text-red-600"><i class="fas fa-trash mr-1"></i>Delete</button>
+          </form>
+          <% } %>
+        </div>
+        <% }) %>
+      </div>
+    </details>
+    <% } %>
+  <% } else { %>
+    <div class="bg-white dark:bg-slate-800 rounded-2xl p-12 text-center shadow-sm">
+      <i class="fas fa-file-alt text-5xl text-gray-200 dark:text-slate-600 mb-3 block"></i>
+      <p class="font-semibold text-gray-500 dark:text-slate-400">No exams scheduled</p>
+      <% if(user.type==='faculty'){ %><p class="text-sm text-gray-400 mt-1">Click "Schedule Exam" to add one</p><% } %>
+    </div>
+  <% } %>
+  </main>
+</div>
+</body>
+</html>

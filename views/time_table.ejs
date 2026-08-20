@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot" class="<%= user.dark_mode?'dark':'' %>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Timetable – MyClass</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class'}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+*{font-family:'Poppins',sans-serif;box-sizing:border-box}
+.nav-link{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:#374151;text-decoration:none;font-size:.8rem;transition:all .2s}
+.nav-link:hover,.nav-link.active{background:#dbeafe;color:#1d4ed8}
+.dark .nav-link{color:#94a3b8}
+.nav-section{font-size:.65rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.07em;padding:8px 10px 2px;margin-top:4px}
+.dark .nav-section{color:#475569}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}.blink{animation:blink 1.4s infinite}
+400;500;600;700&display=swap'); .dark .dark .dark .slot{transition:all .2s}.slot:hover{transform:scale(1.01)}
+</style>
+</head>
+<body class="bg-gray-100 dark:bg-slate-900 min-h-screen">
+
+<nav class="bg-blue-600 dark:bg-slate-800 px-4 py-3 text-white flex justify-between items-center shadow-md sticky top-0 z-50">
+  <a href="/collegedashboard1" class="text-base font-bold flex items-center gap-2"><i class="fas fa-chalkboard-teacher"></i> MyClass</a>
+  <div class="flex items-center gap-1.5">
+    <a href="/announcements" class="relative p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition">
+      <i class="fas fa-bell"></i>
+      <% if((user.unread_ann||0)>0){ %><span class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold blink"><%= user.unread_ann %></span><% } %>
+    </a>
+    <a href="/profile" class="p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition"><i class="fas fa-user-circle"></i></a>
+    <a href="/logout" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded-lg text-sm font-medium ml-1">Logout</a>
+  </div>
+</nav>
+
+<div class="flex flex-col md:flex-row">
+  <aside class="bg-white dark:bg-slate-800 w-full md:w-52 shadow-md border-r border-gray-100 dark:border-slate-700 p-3 flex flex-col gap-0.5 md:sticky md:top-[52px] md:h-[calc(100vh-52px)] md:overflow-y-auto flex-shrink-0">
+    <div class="text-center mb-3 pt-1">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-1.5 text-white font-bold shadow"><%= user.sname.charAt(0).toUpperCase() %></div>
+      <p class="font-bold text-gray-800 dark:text-slate-100 text-xs truncate px-1"><%= user.sname %></p>
+      <p class="text-xs text-gray-400 dark:text-slate-500"><%= user.branch %> · Sem <%= user.semester %></p>
+    </div>
+    <p class="nav-section">Main</p>
+    <a href="/collegedashboard1" class="nav-link"><i class="fas fa-home w-4 text-center"></i>Dashboard</a>
+    <a href="/announcements" class="nav-link"><i class="fas fa-bullhorn w-4 text-center"></i>Announcements<% if((user.unread_ann||0)>0){ %><span class="ml-auto bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full font-bold blink"><%= user.unread_ann %></span><% } %></a>
+    <p class="nav-section">Academics</p>
+    <a href="/assignment" class="nav-link"><i class="fas fa-tasks w-4 text-center"></i>Assignments</a>
+    <a href="/home_work" class="nav-link"><i class="fas fa-pen w-4 text-center"></i>Homework</a>
+    <a href="/notes" class="nav-link"><i class="fas fa-book w-4 text-center"></i>Notes</a>
+    <a href="/exams" class="nav-link"><i class="fas fa-file-alt w-4 text-center"></i>Exams</a>
+    <a href="/event" class="nav-link"><i class="fas fa-calendar-alt w-4 text-center"></i>Events</a>
+    <a href="/time_table" class="nav-link active"><i class="fas fa-table w-4 text-center"></i>Timetable</a>
+    <p class="nav-section">My Progress</p>
+    <a href="/attendance" class="nav-link"><i class="fas fa-calendar-check w-4 text-center text-green-500"></i>Attendance</a>
+    <a href="/marks" class="nav-link"><i class="fas fa-star-half-alt w-4 text-center text-purple-500"></i>Internal Marks</a>
+    <a href="/cgpa" class="nav-link"><i class="fas fa-chart-line w-4 text-center text-indigo-500"></i>CGPA</a>
+    <a href="/report" class="nav-link"><i class="fas fa-print w-4 text-center"></i>Report</a>
+    <p class="nav-section">More</p>
+    <a href="/my-submissions" class="nav-link"><i class="fas fa-upload w-4 text-center text-teal-500"></i>My Submissions</a>
+    <a href="/bookmarks" class="nav-link"><i class="fas fa-bookmark w-4 text-center text-yellow-500"></i>Bookmarks</a>
+    <a href="/leaderboard" class="nav-link"><i class="fas fa-trophy w-4 text-center text-amber-500"></i>Leaderboard</a>
+    <a href="/contact" class="nav-link"><i class="fas fa-address-book w-4 text-center"></i>Contact</a>
+    <a href="/profile" class="nav-link"><i class="fas fa-user-cog w-4 text-center"></i>Profile</a>
+  </aside>
+
+  <main class="flex-grow p-4 md:p-6 space-y-5 min-w-0">
+<div class="flex justify-between items-center flex-wrap gap-3">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+        <i class="fas fa-table text-blue-500"></i> Timetable
+      </h2>
+      <div class="flex items-center gap-2">
+        <% const today=new Date().getDay(); const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']; const periods=['08:00 - 09:00','09:00 - 10:00','10:00 - 11:00','11:00 - 12:00','12:00 - 01:00','01:00 - 02:00','02:00 - 03:00']; const slotColors=['bg-blue-100 text-blue-700','bg-green-100 text-green-700','bg-purple-100 text-purple-700','bg-yellow-100 text-yellow-700','bg-red-100 text-red-700','bg-indigo-100 text-indigo-700','bg-pink-100 text-pink-700']; %>
+        <span class="text-sm text-gray-500 dark:text-slate-400 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg shadow-sm border border-gray-100 dark:border-slate-700">
+          Today: <span class="font-semibold text-blue-600 dark:text-blue-400"><%= ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][today] %></span>
+        </span>
+        <button onclick="clearAll()" class="text-xs text-red-400 hover:text-red-600 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg shadow-sm border border-gray-100 dark:border-slate-700 transition">
+          <i class="fas fa-trash mr-1"></i>Clear All
+        </button>
+      </div>
+    </div>
+
+    <!-- Day Tabs -->
+    <div class="flex gap-2 overflow-x-auto pb-1" id="dayTabs">
+      <% days.forEach((d,i)=>{ const isToday=(i===today-1); %>
+        <button onclick="showDay(<%= i %>)" id="tab<%= i %>"
+          class="flex-shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition <%= isToday?'bg-blue-600 text-white shadow-md':'bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-700 border border-gray-200 dark:border-slate-600' %>">
+          <%= d %><% if(isToday){ %> <span class="text-xs opacity-75 ml-1">Today</span><% } %>
+        </button>
+      <% }) %>
+    </div>
+
+    <!-- Timetable Panels -->
+    <% days.forEach((d,di)=>{ %>
+    <div id="day<%= di %>" class="<%= di===today-1?'':'hidden' %> space-y-2">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-2.5 flex items-center justify-between">
+          <h3 class="font-bold text-sm flex items-center gap-2"><i class="fas fa-calendar-day"></i> <%= d %></h3>
+          <span class="text-xs opacity-75"><%= periods.length %> periods</span>
+        </div>
+        <div class="divide-y divide-gray-100 dark:divide-slate-700">
+          <% periods.forEach((p,pi)=>{ %>
+          <div class="slot flex items-center gap-3 px-4 py-3 hover:bg-blue-50 dark:hover:bg-blue-900/10 cursor-pointer group" onclick="editSlot(this)">
+            <div class="w-24 flex-shrink-0">
+              <p class="text-xs font-semibold text-gray-500 dark:text-slate-400"><%= p %></p>
+              <p class="text-xs text-gray-400 dark:text-slate-500">Period <%= pi+1 %></p>
+            </div>
+            <div class="flex-grow min-w-0">
+              <div class="slot-content text-sm font-medium text-gray-400 dark:text-slate-500 italic">Click to add subject</div>
+              <input class="slot-input hidden w-full text-sm p-1.5 border border-blue-300 dark:border-blue-600 rounded-lg outline-none focus:ring-2 focus:ring-blue-400 bg-white dark:bg-slate-900 dark:text-slate-100" type="text" placeholder="Subject name / Free period" onblur="saveSlot(this)">
+            </div>
+            <div class="w-7 h-7 rounded-lg <%= slotColors[pi%slotColors.length] %> flex items-center justify-center text-xs font-bold flex-shrink-0 opacity-70 group-hover:opacity-100"><%= pi+1 %></div>
+            <i class="fas fa-edit text-gray-300 dark:text-slate-600 text-xs group-hover:text-blue-400 transition flex-shrink-0"></i>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+    <% }) %>
+
+    <p class="text-xs text-center text-gray-400 dark:text-slate-500 pb-2">
+      <i class="fas fa-info-circle mr-1"></i>Click any slot to edit · Saved automatically in your browser
+    </p>
+  </main>
+</div>
+<script>
+const DAYS = <%= days.length %>;
+const PERIODS = <%= periods.length %>;
+
+function showDay(i){
+  for(let d=0;d<DAYS;d++) document.getElementById('day'+d).classList.toggle('hidden', d!==i);
+  document.querySelectorAll('[id^=tab]').forEach((t,j)=>{
+    if(j===i){
+      t.className='flex-shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition bg-blue-600 text-white shadow-md';
+    } else {
+      t.className='flex-shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-700 border border-gray-200 dark:border-slate-600';
+    }
+  });
+}
+
+function editSlot(el){
+  const content = el.querySelector('.slot-content');
+  const input   = el.querySelector('.slot-input');
+  content.classList.add('hidden');
+  input.classList.remove('hidden');
+  input.value = content.dataset.val || '';
+  input.focus();
+  input.select();
+}
+
+function saveSlot(input){
+  const content = input.parentElement.querySelector('.slot-content');
+  const v = input.value.trim();
+  content.dataset.val = v;
+  content.textContent = v || 'Click to add subject';
+  content.className = 'slot-content text-sm font-medium ' + (v ? 'text-gray-800 dark:text-slate-100' : 'text-gray-400 dark:text-slate-500 italic');
+  input.classList.add('hidden');
+  content.classList.remove('hidden');
+  const idx = Array.from(document.querySelectorAll('.slot-input')).indexOf(input);
+  if(v) localStorage.setItem('myclass_tt_'+idx, v);
+  else  localStorage.removeItem('myclass_tt_'+idx);
+}
+
+function clearAll(){
+  if(!confirm('Clear the entire timetable?')) return;
+  document.querySelectorAll('.slot-input').forEach((inp,i)=>{
+    localStorage.removeItem('myclass_tt_'+i);
+    const content = inp.parentElement.querySelector('.slot-content');
+    content.dataset.val = '';
+    content.textContent = 'Click to add subject';
+    content.className = 'slot-content text-sm font-medium text-gray-400 dark:text-slate-500 italic';
+  });
+}
+
+// Restore from localStorage on load
+document.querySelectorAll('.slot-input').forEach((inp,i)=>{
+  const saved = localStorage.getItem('myclass_tt_'+i);
+  if(saved){
+    const content = inp.parentElement.querySelector('.slot-content');
+    content.dataset.val = saved;
+    content.textContent = saved;
+    content.className = 'slot-content text-sm font-medium text-gray-800 dark:text-slate-100';
+  }
+});
+
+// Enter key saves slot
+document.querySelectorAll('.slot-input').forEach(inp=>{
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter') inp.blur(); if(e.key==='Escape'){ inp.value=inp.parentElement.querySelector('.slot-content').dataset.val||''; inp.blur(); } });
+});
+</script>
+</body>
+</html>

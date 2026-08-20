@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot" class="<%= user.dark_mode?'dark':'' %>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Notes – MyClass</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class'}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+*{font-family:'Poppins',sans-serif;box-sizing:border-box}
+.nav-link{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:#374151;text-decoration:none;font-size:.8rem;transition:all .2s}
+.nav-link:hover,.nav-link.active{background:#dbeafe;color:#1d4ed8}
+.dark .nav-link{color:#94a3b8}
+.nav-section{font-size:.65rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.07em;padding:8px 10px 2px;margin-top:4px}
+.dark .nav-section{color:#475569}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}.blink{animation:blink 1.4s infinite}
+400;500;600;700&display=swap'); .dark .dark .card-read{border-left:5px solid #22c55e;background:linear-gradient(to right,#f0fdf4,#fff)} .card-unread{border-left:5px solid #e2e8f0;background:#fff}
+</style>
+</head>
+<body class="bg-gray-100 dark:bg-slate-900 min-h-screen">
+
+<nav class="bg-blue-600 dark:bg-slate-800 px-4 py-3 text-white flex justify-between items-center shadow-md sticky top-0 z-50">
+  <a href="/collegedashboard1" class="text-base font-bold flex items-center gap-2"><i class="fas fa-chalkboard-teacher"></i> MyClass</a>
+  <div class="flex items-center gap-1.5">
+    <a href="/announcements" class="relative p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition">
+      <i class="fas fa-bell"></i>
+      <% if((user.unread_ann||0)>0){ %><span class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold blink"><%= user.unread_ann %></span><% } %>
+    </a>
+    <a href="/profile" class="p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition"><i class="fas fa-user-circle"></i></a>
+    <a href="/logout" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded-lg text-sm font-medium ml-1">Logout</a>
+  </div>
+</nav>
+
+<div class="flex flex-col md:flex-row">
+  <aside class="bg-white dark:bg-slate-800 w-full md:w-52 shadow-md border-r border-gray-100 dark:border-slate-700 p-3 flex flex-col gap-0.5 md:sticky md:top-[52px] md:h-[calc(100vh-52px)] md:overflow-y-auto flex-shrink-0">
+    <div class="text-center mb-3 pt-1">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-1.5 text-white font-bold shadow"><%= user.sname.charAt(0).toUpperCase() %></div>
+      <p class="font-bold text-gray-800 dark:text-slate-100 text-xs truncate px-1"><%= user.sname %></p>
+      <p class="text-xs text-gray-400 dark:text-slate-500"><%= user.branch %> · Sem <%= user.semester %></p>
+    </div>
+    <p class="nav-section">Main</p>
+    <a href="/collegedashboard1" class="nav-link"><i class="fas fa-home w-4 text-center"></i>Dashboard</a>
+    <a href="/announcements" class="nav-link"><i class="fas fa-bullhorn w-4 text-center"></i>Announcements<% if((user.unread_ann||0)>0){ %><span class="ml-auto bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full font-bold blink"><%= user.unread_ann %></span><% } %></a>
+    <p class="nav-section">Academics</p>
+    <a href="/assignment" class="nav-link"><i class="fas fa-tasks w-4 text-center"></i>Assignments</a>
+    <a href="/home_work" class="nav-link"><i class="fas fa-pen w-4 text-center"></i>Homework</a>
+    <a href="/notes" class="nav-link active"><i class="fas fa-book w-4 text-center"></i>Notes</a>
+    <a href="/exams" class="nav-link"><i class="fas fa-file-alt w-4 text-center"></i>Exams</a>
+    <a href="/event" class="nav-link"><i class="fas fa-calendar-alt w-4 text-center"></i>Events</a>
+    <a href="/time_table" class="nav-link"><i class="fas fa-table w-4 text-center"></i>Timetable</a>
+    <p class="nav-section">My Progress</p>
+    <a href="/attendance" class="nav-link"><i class="fas fa-calendar-check w-4 text-center text-green-500"></i>Attendance</a>
+    <a href="/marks" class="nav-link"><i class="fas fa-star-half-alt w-4 text-center text-purple-500"></i>Internal Marks</a>
+    <a href="/cgpa" class="nav-link"><i class="fas fa-chart-line w-4 text-center text-indigo-500"></i>CGPA</a>
+    <a href="/report" class="nav-link"><i class="fas fa-print w-4 text-center"></i>Report</a>
+    <p class="nav-section">More</p>
+    <a href="/my-submissions" class="nav-link"><i class="fas fa-upload w-4 text-center text-teal-500"></i>My Submissions</a>
+    <a href="/bookmarks" class="nav-link"><i class="fas fa-bookmark w-4 text-center text-yellow-500"></i>Bookmarks</a>
+    <a href="/leaderboard" class="nav-link"><i class="fas fa-trophy w-4 text-center text-amber-500"></i>Leaderboard</a>
+    <a href="/contact" class="nav-link"><i class="fas fa-address-book w-4 text-center"></i>Contact</a>
+    <a href="/profile" class="nav-link"><i class="fas fa-user-cog w-4 text-center"></i>Profile</a>
+  </aside>
+
+  <main class="flex-grow p-4 md:p-6 space-y-5 min-w-0">
+<div class="flex-grow p-4 md:p-6 space-y-4">
+    <div class="flex justify-between items-center">
+      <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-book text-blue-600"></i>Notes</h2>
+      <%if(user.type==='faculty'){%><button id="toggleFormBtn" class="bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition flex items-center gap-2"><i class="fas fa-plus"></i>Upload</button><%}%>
+    </div>
+
+    <!-- Search & Filter -->
+    <form method="GET" action="/notes" class="bg-white rounded-xl shadow-sm p-4 flex flex-wrap gap-3 items-end">
+      <div class="flex-grow min-w-48">
+        <label class="block text-xs font-medium text-gray-500 mb-1">Search</label>
+        <div class="relative"><i class="fas fa-search absolute left-3 top-2.5 text-gray-400 text-sm"></i><input type="text" name="search" value="<%= search %>" placeholder="Title, course..." class="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-400"></div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-gray-500 mb-1">Course</label>
+        <select name="course" class="p-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-400">
+          <option value="">All Courses</option>
+          <%courses.forEach(c=>{%><option value="<%= c.course_code %>" <%=course===c.course_code?'selected':''%>><%= c.course_code %> – <%= c.course_name %></option><%})%>
+        </select>
+      </div>
+
+      <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Filter</button>
+      <a href="/notes" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition">Clear</a>
+    </form>
+
+    <!-- Upload Form -->
+    <div id="uploadFormContainer" class="hidden bg-white rounded-xl shadow-sm p-5 border border-blue-100">
+      <h3 class="font-semibold text-blue-700 mb-4">Upload New Notes</h3>
+      <form action="/notes" method="POST" enctype="multipart/form-data" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-sm font-medium text-gray-700 mb-1">Branch</label><input type="text" name="branch" value="<%= user.branch %>" required class="w-full p-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-400"></div>
+          <div><label class="block text-sm font-medium text-gray-700 mb-1">Semester</label><input type="number" name="semester" value="<%= user.semester %>" min="1" max="10" required class="w-full p-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-400"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-sm font-medium text-gray-700 mb-1">Course Code</label><input type="text" name="course_code" required class="w-full p-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-400"></div>
+          <div><label class="block text-sm font-medium text-gray-700 mb-1">Course Name</label><input type="text" name="course_name" required class="w-full p-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-400"></div>
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Notes Title</label><input type="text" name="title" required class="w-full p-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-400"></div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Upload PDF</label><input type="file" name="material" accept="application/pdf" required class="w-full text-sm text-gray-500 file:mr-2 file:py-1 file:px-3 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"></div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Upload Date</label><input type="date" name="uploaded_date" required class="w-full p-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-400"></div>
+        <div class="flex gap-2"><button type="submit" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg text-sm">Submit</button><button type="button" id="cancelBtn" class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-semibold py-2 rounded-lg text-sm">Cancel</button></div>
+      </form>
+    </div>
+
+    <p class="text-sm text-gray-500"><%= notes.length %> note<%= notes.length!==1?'s':'' %> found</p>
+
+    <!-- Notes Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <% if(notes&&notes.length>0){ %>
+      <% notes.forEach(n=>{
+        const read=submittedNotes.has(String(n.sno));
+        const isNew=(new Date()-new Date(n.uploaded_date))/(864e5)<=3;
+      %>
+        <div class="<%= read?'card-read':'card-unread' %> rounded-xl shadow-sm hover:shadow-md transition p-4 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-10 h-10 rounded-xl <%= read?'bg-green-100':'bg-red-50' %> flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-file-pdf <%= read?'text-green-500':'text-red-400' %> text-xl"></i>
+            </div>
+            <div class="flex gap-1 flex-wrap justify-end">
+              <%if(read){%><span class="bg-green-500 text-white text-xs px-2 py-0.5 rounded-full font-semibold flex items-center gap-1"><i class="fas fa-check-circle"></i>Read</span><%}%>
+              <%if(isNew&&!read){%><span class="bg-blue-500 text-white text-xs px-2 py-0.5 rounded-full">NEW</span><%}%>
+            </div>
+          </div>
+          <div class="flex-grow">
+            <h3 class="font-bold text-gray-800 text-sm flex items-center gap-1.5"><%if(read){%><i class="fas fa-check-circle text-green-500 text-xs"></i><%}%><%= n.title %></h3>
+            <p class="text-xs text-gray-500 mt-1"><%= n.course_code %> – <%= n.course_name %></p>
+            <p class="text-xs text-gray-400"><%= n.branch %> · Sem <%= n.semester %></p>
+            <p class="text-xs text-gray-400 mt-1"><i class="far fa-calendar mr-1"></i><%= n.uploaded_date %></p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-gray-100 gap-2">
+            <a href="/uploads/<%= n.material %>" target="_blank" class="text-blue-500 hover:text-blue-700 text-xs font-medium flex items-center gap-1"><i class="fas fa-download"></i>Download</a>
+            <div class="flex gap-1.5">
+              <%if(user.type==='faculty'){%>
+                <form action="/notes/delete/<%= n.sno %>" method="POST" onsubmit="return confirm('Delete?')"><button type="submit" class="bg-red-500 hover:bg-red-600 text-white text-xs font-bold py-1 px-2.5 rounded-lg"><i class="fas fa-trash"></i></button></form>
+              <%}else if(read){%>
+                <form action="/notes/unsubmit/<%= n.sno %>" method="POST"><button type="submit" class="bg-gray-400 hover:bg-gray-500 text-white text-xs font-bold py-1 px-2.5 rounded-lg"><i class="fas fa-undo"></i></button></form>
+              <%}else{%>
+                <form action="/notes/submit/<%= n.sno %>" method="POST"><button type="submit" class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold py-1 px-2.5 rounded-lg"><i class="fas fa-check mr-1"></i>Read</button></form>
+              <%}%>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    <% }else{ %>
+      <div class="col-span-3 bg-white rounded-xl p-12 text-center text-gray-400 shadow-sm"><i class="fas fa-book text-5xl mb-3 block text-gray-300"></i><p class="text-lg font-medium">No notes found</p></div>
+    <% } %>
+    </div>
+  </main>
+</div>
+<script>
+const btn=document.getElementById('toggleFormBtn'),cancel=document.getElementById('cancelBtn'),form=document.getElementById('uploadFormContainer');
+  if(btn) btn.addEventListener('click',()=>form.classList.remove('hidden'));
+  if(cancel) cancel.addEventListener('click',()=>form.classList.add('hidden'));
+</script>
+</body>
+</html>

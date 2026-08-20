@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot" class="<%= user.dark_mode?'dark':'' %>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Announcements – MyClass</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class'}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+*{font-family:'Poppins',sans-serif;box-sizing:border-box}
+.nav-link{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:#374151;text-decoration:none;font-size:.8rem;transition:all .2s}
+.nav-link:hover,.nav-link.active{background:#dbeafe;color:#1d4ed8}
+.dark .nav-link{color:#94a3b8}
+.nav-section{font-size:.65rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.07em;padding:8px 10px 2px;margin-top:4px}
+.dark .nav-section{color:#475569}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}.blink{animation:blink 1.4s infinite}
+400;500;600;700&display=swap'); .dark .dark .dark .dark .dark @keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}.blink{animation:blink 1.5s infinite} @media(max-width:768px){aside{height:auto;position:relative}}
+</style>
+</head>
+<body class="bg-gray-100 dark:bg-slate-900 min-h-screen">
+
+<nav class="bg-blue-600 dark:bg-slate-800 px-4 py-3 text-white flex justify-between items-center shadow-md sticky top-0 z-50">
+  <a href="/collegedashboard1" class="text-base font-bold flex items-center gap-2"><i class="fas fa-chalkboard-teacher"></i> MyClass</a>
+  <div class="flex items-center gap-1.5">
+    <a href="/announcements" class="relative p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition">
+      <i class="fas fa-bell"></i>
+      <% if((user.unread_ann||0)>0){ %><span class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold blink"><%= user.unread_ann %></span><% } %>
+    </a>
+    <a href="/profile" class="p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition"><i class="fas fa-user-circle"></i></a>
+    <a href="/logout" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded-lg text-sm font-medium ml-1">Logout</a>
+  </div>
+</nav>
+
+<div class="flex flex-col md:flex-row">
+  <aside class="bg-white dark:bg-slate-800 w-full md:w-52 shadow-md border-r border-gray-100 dark:border-slate-700 p-3 flex flex-col gap-0.5 md:sticky md:top-[52px] md:h-[calc(100vh-52px)] md:overflow-y-auto flex-shrink-0">
+    <div class="text-center mb-3 pt-1">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-1.5 text-white font-bold shadow"><%= user.sname.charAt(0).toUpperCase() %></div>
+      <p class="font-bold text-gray-800 dark:text-slate-100 text-xs truncate px-1"><%= user.sname %></p>
+      <p class="text-xs text-gray-400 dark:text-slate-500"><%= user.branch %> · Sem <%= user.semester %></p>
+    </div>
+    <p class="nav-section">Main</p>
+    <a href="/collegedashboard1" class="nav-link"><i class="fas fa-home w-4 text-center"></i>Dashboard</a>
+    <a href="/announcements" class="nav-link active"><i class="fas fa-bullhorn w-4 text-center"></i>Announcements<% if((user.unread_ann||0)>0){ %><span class="ml-auto bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full font-bold blink"><%= user.unread_ann %></span><% } %></a>
+    <p class="nav-section">Academics</p>
+    <a href="/assignment" class="nav-link"><i class="fas fa-tasks w-4 text-center"></i>Assignments</a>
+    <a href="/home_work" class="nav-link"><i class="fas fa-pen w-4 text-center"></i>Homework</a>
+    <a href="/notes" class="nav-link"><i class="fas fa-book w-4 text-center"></i>Notes</a>
+    <a href="/exams" class="nav-link"><i class="fas fa-file-alt w-4 text-center"></i>Exams</a>
+    <a href="/event" class="nav-link"><i class="fas fa-calendar-alt w-4 text-center"></i>Events</a>
+    <a href="/time_table" class="nav-link"><i class="fas fa-table w-4 text-center"></i>Timetable</a>
+    <p class="nav-section">My Progress</p>
+    <a href="/attendance" class="nav-link"><i class="fas fa-calendar-check w-4 text-center text-green-500"></i>Attendance</a>
+    <a href="/marks" class="nav-link"><i class="fas fa-star-half-alt w-4 text-center text-purple-500"></i>Internal Marks</a>
+    <a href="/cgpa" class="nav-link"><i class="fas fa-chart-line w-4 text-center text-indigo-500"></i>CGPA</a>
+    <a href="/report" class="nav-link"><i class="fas fa-print w-4 text-center"></i>Report</a>
+    <p class="nav-section">More</p>
+    <a href="/my-submissions" class="nav-link"><i class="fas fa-upload w-4 text-center text-teal-500"></i>My Submissions</a>
+    <a href="/bookmarks" class="nav-link"><i class="fas fa-bookmark w-4 text-center text-yellow-500"></i>Bookmarks</a>
+    <a href="/leaderboard" class="nav-link"><i class="fas fa-trophy w-4 text-center text-amber-500"></i>Leaderboard</a>
+    <a href="/contact" class="nav-link"><i class="fas fa-address-book w-4 text-center"></i>Contact</a>
+    <a href="/profile" class="nav-link"><i class="fas fa-user-cog w-4 text-center"></i>Profile</a>
+  </aside>
+
+  <main class="flex-grow p-4 md:p-6 space-y-5 min-w-0">
+<!-- Header -->
+    <div class="flex justify-between items-center flex-wrap gap-3">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+        <i class="fas fa-bullhorn text-blue-500"></i> Announcements
+      </h2>
+      <% if(user.type==='faculty'){ %>
+        <button id="toggleFormBtn" class="bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-xl transition flex items-center gap-2 shadow-sm">
+          <i class="fas fa-plus"></i> Post Announcement
+        </button>
+      <% } %>
+    </div>
+
+    <!-- Faculty: Post Form -->
+    <% if(user.type==='faculty'){ %>
+    <div id="formContainer" class="hidden bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-5 border border-blue-100 dark:border-slate-700">
+      <h3 class="font-semibold text-blue-600 dark:text-blue-400 mb-4 flex items-center gap-2">
+        <i class="fas fa-edit"></i> New Announcement
+      </h3>
+      <form action="/announcements" method="POST" class="space-y-3">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Title *</label>
+          <input type="text" name="title" required placeholder="e.g. Lab postponed to Friday"
+            class="w-full p-2.5 border border-gray-300 dark:border-slate-600 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-400 bg-white dark:bg-slate-900 dark:text-slate-100">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Message *</label>
+          <textarea name="body" rows="4" required placeholder="Write your announcement here..."
+            class="w-full p-2.5 border border-gray-300 dark:border-slate-600 rounded-xl text-sm resize-none outline-none focus:ring-2 focus:ring-blue-400 bg-white dark:bg-slate-900 dark:text-slate-100"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Priority</label>
+            <select name="priority" class="w-full p-2.5 border border-gray-300 dark:border-slate-600 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-400 bg-white dark:bg-slate-900 dark:text-slate-100">
+              <option value="normal">Normal</option>
+              <option value="important">⚠️ Important</option>
+              <option value="urgent">🚨 Urgent</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Target Branch</label>
+            <input type="text" name="target_branch" placeholder="all / CSE / ECE…"
+              class="w-full p-2.5 border border-gray-300 dark:border-slate-600 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-400 bg-white dark:bg-slate-900 dark:text-slate-100">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Target Semester</label>
+            <input type="text" name="target_semester" placeholder="all / 3 / 5…"
+              class="w-full p-2.5 border border-gray-300 dark:border-slate-600 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-400 bg-white dark:bg-slate-900 dark:text-slate-100">
+          </div>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="submit" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+            <i class="fas fa-paper-plane mr-1"></i> Post
+          </button>
+          <button type="button" id="cancelBtn" class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+    <% } %>
+
+    <!-- Announcements Feed -->
+    <% if(announcements && announcements.length > 0){ %>
+      <% announcements.forEach(a => {
+        const borderCol = a.priority==='urgent'    ? 'border-red-400'
+                        : a.priority==='important' ? 'border-amber-400'
+                        : 'border-blue-300';
+        const bgCol     = a.priority==='urgent'    ? 'bg-red-50 dark:bg-red-900/20'
+                        : a.priority==='important' ? 'bg-amber-50 dark:bg-amber-900/20'
+                        : 'bg-white dark:bg-slate-800';
+        const iconCol   = a.priority==='urgent'    ? 'text-red-500'
+                        : a.priority==='important' ? 'text-amber-500'
+                        : 'text-blue-500';
+        const badgeCls  = a.priority==='urgent'    ? 'bg-red-500 text-white'
+                        : a.priority==='important' ? 'bg-amber-500 text-white'
+                        : 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300';
+      %>
+      <div class="<%= bgCol %> border-l-4 <%= borderCol %> rounded-2xl shadow-sm p-5 <%= a.is_read ? 'opacity-60' : '' %>">
+        <div class="flex justify-between items-start gap-3">
+          <div class="flex-grow min-w-0">
+            <!-- Badges row -->
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full capitalize <%= badgeCls %>">
+                <%= a.priority %>
+              </span>
+              <% if(!a.is_read && user.type!=='faculty'){ %>
+                <span class="bg-green-500 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">NEW</span>
+              <% } %>
+              <% if(a.target_branch!=='all' || a.target_semester!=='all'){ %>
+                <span class="bg-gray-100 dark:bg-slate-700 text-gray-600 dark:text-slate-300 text-xs px-2.5 py-0.5 rounded-full">
+                  <%= a.target_branch!=='all' ? a.target_branch : 'All branches' %> · Sem <%= a.target_semester!=='all' ? a.target_semester : 'All' %>
+                </span>
+              <% } %>
+            </div>
+
+            <!-- Title -->
+            <h3 class="font-bold text-gray-800 dark:text-slate-100 text-base mb-1 flex items-start gap-2">
+              <i class="fas fa-bullhorn <%= iconCol %> mt-0.5 flex-shrink-0 text-sm"></i>
+              <%= a.title %>
+            </h3>
+
+            <!-- Body -->
+            <p class="text-sm text-gray-600 dark:text-slate-300 whitespace-pre-line leading-relaxed"><%= a.body %></p>
+
+            <!-- Meta -->
+            <p class="text-xs text-gray-400 dark:text-slate-500 mt-3 flex items-center gap-3">
+              <span><i class="fas fa-user-tie mr-1"></i><%= a.faculty_name %></span>
+              <span><i class="far fa-clock mr-1"></i><%= new Date(a.created_at).toLocaleString('en-IN', {day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) %></span>
+            </p>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="flex flex-col gap-2 flex-shrink-0">
+            <% if(!a.is_read && user.type!=='faculty'){ %>
+              <form action="/announcements/read/<%= a.id %>" method="POST">
+                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition whitespace-nowrap w-full">
+                  <i class="fas fa-check mr-1"></i>Mark Read
+                </button>
+              </form>
+            <% } %>
+            <% if(user.type==='faculty'){ %>
+              <form action="/announcements/delete/<%= a.id %>" method="POST" onsubmit="return confirm('Delete this announcement?')">
+                <button type="submit" class="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition w-full">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+
+    <% } else { %>
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-16 text-center shadow-sm border border-gray-100 dark:border-slate-700">
+        <i class="fas fa-bullhorn text-6xl mb-4 block text-gray-200 dark:text-slate-600"></i>
+        <p class="text-lg font-semibold text-gray-500 dark:text-slate-400">No announcements yet</p>
+        <p class="text-sm text-gray-400 dark:text-slate-500 mt-1">Check back later for updates from your faculty.</p>
+      </div>
+    <% } %>
+  </main>
+</div>
+<script>
+const btn  = document.getElementById('toggleFormBtn');
+  const form = document.getElementById('formContainer');
+  const cancel = document.getElementById('cancelBtn');
+  if(btn)    btn.addEventListener('click', () => form.classList.remove('hidden'));
+  if(cancel) cancel.addEventListener('click', () => form.classList.add('hidden'));
+</script>
+</body>
+</html>
