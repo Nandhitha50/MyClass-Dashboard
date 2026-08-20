@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyClass Dashboard</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(270deg, #6a11cb, #2575fc, #74ebd5, #ACB6E5);
+        background-size: 400% 400%;
+        animation: gradientBG 12s ease infinite;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Floating particles */
+    .particle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.7;
+        background: rgba(255,255,255,0.6);
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) scale(0.5); opacity: 0.7; }
+        100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 60px 50px;
+        border-radius: 25px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        text-align: center;
+        width: 500px; /* bigger width */
+        max-width: 90vw;
+        animation: fadeInDown 1s ease-in-out;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        z-index: 10;
+        position: relative;
+    }
+
+    .container:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+    }
+
+    @keyframes fadeInDown {
+        from { transform: translateY(-50px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    h1 {
+        font-size: 34px; /* bigger heading */
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    p {
+        font-size: 18px; /* slightly bigger text */
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+    .btn-group {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .btn {
+        padding: 16px;
+        border-radius: 12px;
+        font-size: 18px; /* bigger buttons */
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        text-decoration: none;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .btn-login {
+        background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    }
+
+    .btn-login:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #ACB6E5, #74ebd5);
+    }
+
+    .btn-signin {
+        background: linear-gradient(135deg, #ff4b2b, #ff416c);
+    }
+
+    .btn-signin:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container animate__animated animate__fadeInDown">
+    <h1><i class="fas fa-chalkboard-teacher"></i> MyClass Dashboard</h1>
+    <p>Access your courses, manage your account, and stay on track with your academic progress. Everything you need is in one place!</p>
+
+    <div class="btn-group">
+        <a href="/login" class="btn btn-login"><i class="fas fa-sign-in-alt"></i> Login</a>
+        <a href="/signup" class="btn btn-signin"><i class="fas fa-user-plus"></i> Sign Up</a>
+    </div>
+</div>
+
+<script>
+    const colors = ['#fff','#ffe','#ccf','#aff'];
+    for(let i=0;i<60;i++){
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        const size = Math.random()*10 + 5;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = Math.random()*100 + 'vw';
+        particle.style.animationDuration = (Math.random()*5 + 5) + 's';
+        particle.style.background = colors[Math.floor(Math.random()*colors.length)];
+        document.body.appendChild(particle);
+    }
+</script>
+
+</body>
+</html>

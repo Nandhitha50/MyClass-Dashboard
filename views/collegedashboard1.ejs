@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyClass Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8;
+        }
+        
+        .sidebar {
+            height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            border-radius: 5px;
+        }
+        
+        .calendar-day {
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .calendar-day.event::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            width: 6px;
+            height: 6px;
+            background-color: #3b82f6;
+            border-radius: 50%;
+        }
+        
+        .calendar-day.test::after {
+            background-color: #ef4444;
+        }
+        
+        .calendar-day.fest::after {
+            background-color: #10b981;
+        }
+        
+        .attendance-bar {
+            height: 20px;
+            background: repeating-linear-gradient(
+                45deg,
+                #f0f0f0,
+                #f0f0f0 10px,
+                #e0e0e0 10px,
+                #e0e0e0 20px
+            );
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .attendance-progress {
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 5px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .sticky-note {
+            background-color: #fef3c7;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+            transform: rotate(1deg);
+            transition: transform 0.3s ease;
+        }
+        
+        .sticky-note:hover {
+            transform: rotate(0deg) scale(1.01);
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                height: auto;
+                position: relative;
+            }
+        }
+    </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="bg-blue-600 p-4 text-white flex justify-between">
+    <h1 class="text-xl font-bold">College Dashboard</h1>
+    <div>
+     <span>Welcome, <%= user.sname %> (Reg: <%= user.regnum %>) (<%= user.type %>)</span>
+      <a href="/logout" class="ml-4 bg-red-500 px-3 py-1 rounded">Logout</a>
+    </div>
+  </nav>
+  
+
+ <!-- Main layout container -->
+    <div class="flex flex-col md:flex-row min-h-screen">
+  
+    
+        <!-- Sidebar Navigation -->
+        <div class="sidebar bg-white w-full md:w-64 shadow-md p-4 flex flex-col">
+            <div class="text-center mb-8">
+                <h1 class="text-2xl font-bold text-blue-600">MyClass</h1>
+                <p class="text-sm text-gray-500">Dashboard</p>
+            </div>
+
+            
+            <nav class="flex-grow">
+                <ul class="space-y-2">
+                    <li>
+                        <button onclick="showTab('home')" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                            <i class="fas fa-home w-6"></i>
+                            <span><li> <a href="/collegedashboard1" class="px-4 py-2 text-blue-600 hover:underline">Home</a>
+                                   </li></span>
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="showTab('notes')" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                            <i class="fas fa-book w-6"></i>
+                            <span><li> <a href="/notes">Notes</a>
+                                   </li></span>
+                        </button>
+                    </li>
+                    <li>
+                    <li>
+                         <button onclick="showTab('timetable')" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                         <i class="fas fa-table w-6"></i>
+                            <span><li> <a href=" /time_table ">Time table</a>
+                                   </li></span>
+                        </button>
+                     </li>
+                        <button onclick="showTab('Assignments')" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                            <i class="fas fa-tasks w-6"></i>
+                            <span> 
+                                 <li> <a href="/assignment">Assignments</a>
+                                   </li>
+                                 </span>
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="showTab('events')" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                            <i class="fas fa-calendar w-6"></i>
+                            <span><li> <a href="/event">Events</a>
+                                   </li></span>
+                        </button>
+                    </li>
+                    <li>
+                       
+                        <button onclick="showTab('homework')" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                            <i class="fas fa-pen w-6"></i>
+                            <span><li> <a href="/home_work ">homework</a>
+                                   </li></span>
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="showTab('contact')" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                            <i class="fas fa-envelope w-6"></i>
+                            <span><li> <a href="/contact ">Contact</a>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="mt-auto pt-4 border-t border-gray-200">
+                <div class="flex items-center p-2">
+                    <div class="ml-3">
+                        <!-- User info can go here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <!-- Main Content -->
+        <div class="flex-grow p-4 md:p-6">
+            <!-- Home Tab -->
+            <div id="home" class="tab-content active">
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold text-gray-800">Welcome to MyClass Dashboard</h1>
+                    <p class="text-gray-600">Access all your academic resources in one place</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Quick Stats -->
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-gray-700">Wellcome</h3>
+                            <!span class="text-sm text-blue-600">     <!/span>
+                        </div>
+                        
+
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mr-4">
+                                <span class="text-xl font-bold text-blue-600">Hello</span>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">today's date :21-08-2025</p>
+                                <p class="text-xs text-gray-400">Last updated: Today</p>
+                            </div>
+                        </div>
+                    </div>
+                        
+                      
+                   
+                   
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-gray-700">Assignments</h3>
+                            <span class="text-sm text-blue-600"><li><a href="/assignment">View All</a>
+                                   </li></span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                                <span class="text-xl font-bold text-green-600">3</span>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Due This Week</p>
+                                <p class="text-xs text-gray-400">2 Submitted, 1 Pending</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-gray-700">Upcoming</h3>
+                            <span class="text-sm text-blue-600"><li><a href="/event">View Calendar</a>
+                                   </li></span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center mr-4">
+                                <span class="text-xl font-bold text-amber-600">2</span>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Events This Week</p>
+                                <p class="text-xs text-gray-400">1 Test, 1 Lab Submission</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Teacher's Message Box -->
+                <div class="sticky-note p-5 rounded-lg mb-8">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mr-3">
+                            <i class="fas fa-thumbtack text-amber-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-amber-800 mb-1">Notice Board</h3>
+                            <p class="text-amber-900">Next week's lab is postponed to Friday. Please make sure to complete the pre-lab exercises before attending.</p>
+                            <p class="text-xs text-amber-700 mt-2">- Prof. Williams, 2 hours ago</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-xl shadow-sm p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-gray-700">Recent Activity</h3>
+                        <span class="text-sm text-blue-600">View All</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3 flex-shrink-0">
+                                <i class="fas fa-file-alt text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">New notes uploaded for C Programming</p>
+                                <p class="text-xs text-gray-500">Today, 10:30 AM</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3 flex-shrink-0">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">Assignment "Arrays Practice" marked as submitted</p>
+                                <p class="text-xs text-gray-500">Yesterday, 3:45 PM</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center mr-3 flex-shrink-0">
+                                <i class="fas fa-calendar-alt text-amber-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">New event added: Physics Mid-term Test</p>
+                                <p class="text-xs text-gray-500">Yesterday, 11:20 AM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+           
+           
+            
+            <!--  Notes Tab -->
+ 
+
+
+      <!--timetabel-->
+
+     <!-- Placeholder for other tabs -->
+            <div id="timetable" class="tab-content">
+                <h1 class="text-3xl font-bold text-gray-800">Time Table</h1>
+                <p class="text-gray-600 mt-2">Your class schedule will appear here.</p>
+            </div>
+
+            <div id="assignments" class="tab-content">
+                <h1 class="text-3xl font-bold text-gray-800">Assignments</h1>
+                <p class="text-gray-600 mt-2">Check for new assignments and deadlines.</p>
+            </div>
+            
+            <div id="events" class="tab-content">
+                <h1 class="text-3xl font-bold text-gray-800">Events</h1>
+                <p class="text-gray-600 mt-2">Upcoming events and important dates.</p>
+            </div>
+            
+            <div id="homework" class="tab-content">
+                <h1 class="text-3xl font-bold text-gray-800">Homework</h1>
+                <p class="text-gray-600 mt-2">Manage your daily homework tasks.</p>
+            </div>
+            
+            <div id="contact" class="tab-content">
+                <h1 class="text-3xl font-bold text-gray-800">Contact</h1>
+                <p class="text-gray-600 mt-2">Contact information for faculty and staff.</p>
+            </div>
+
+        </div>
+    </div>
+    
+    <script>
+        // Function to show the selected tab
+        function showTab(tabId) {
+            // Remove 'active' class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+
+            // Hide all tab content
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            // Add 'active' class to the clicked button and corresponding content
+            const clickedBtn = document.querySelector(`.tab-btn[onclick="showTab('${tabId}')"]`);
+            if (clickedBtn) {
+                clickedBtn.classList.add('active');
+            }
+            
+            const selectedTab = document.getElementById(tabId);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyClass Contact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8;
+        }
+        
+        .sidebar {
+            height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                height: auto;
+                position: relative;
+            }
+        }
+
+        .card-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 3px solid #60a5fa;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="bg-blue-600 p-4 text-white flex justify-between items-center">
+        <h1 class="text-xl font-bold">College Dashboard</h1>
+        <div class="flex items-center">
+            <span>Welcome, <%= user.sname %> (Reg: <%= user.regnum %>) (<%= user.type %>)</span>
+            <a href="/logout" class="ml-4 bg-red-500 px-3 py-1 rounded">Logout</a>
+        </div>
+    </nav>
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        
+        <div class="sidebar bg-white w-full md:w-64 shadow-md p-4 flex flex-col">
+            <div class="text-center mb-8">
+                <h1 class="text-2xl font-bold text-blue-600">MyClass</h1>
+                <p class="text-sm text-gray-500">Dashboard</p>
+            </div>
+            
+            <nav class="flex-grow">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="/collegedashboard1" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                            <i class="fas fa-home w-6"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/notes" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                            <i class="fas fa-book w-6"></i>
+                            <span>Notes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/time_table" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                            <i class="fas fa-table w-6"></i>
+                            <span>Time table</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/assignment" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                            <i class="fas fa-tasks w-6"></i>
+                            <span>Assignments</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/event" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                            <i class="fas fa-calendar w-6"></i>
+                            <span>Events</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/home_work" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors">
+                            <i class="fas fa-pen w-6"></i>
+                            <span>Homework</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/contact" class="tab-btn w-full flex items-center p-3 text-gray-700 hover:bg-blue-50 rounded-lg transition-colors bg-blue-50">
+                            <i class="fas fa-envelope w-6"></i>
+                            <span>Contact</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="mt-auto pt-4 border-t border-gray-200">
+                <div class="flex items-center p-2">
+                    <div class="ml-3">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content for Contacts -->
+        <div class="flex-grow p-4 md:p-6">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Contact Information</h2>
+            
+            <!-- Advisors Section -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold text-blue-700 mb-4">Advisors</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center transition-shadow hover:shadow-xl">
+                        <img src="https://placehold.co/100x100/A855F7/FFFFFF?text=S.S" alt="Ms.S.Sindhuja" class="card-image">
+                        <h4 class="font-bold text-lg text-gray-900 mt-2">Ms.S.Sindhuja.</h4>
+                        <div class="mt-3 text-gray-600 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-blue-500"></i>
+                            <span>+91 9715865244</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center transition-shadow hover:shadow-xl">
+                        <img src="https://placehold.co/100x100/A855F7/FFFFFF?text=D.N" alt="Ms.D.Nandhiya" class="card-image">
+                        <h4 class="font-bold text-lg text-gray-900 mt-2">Ms.D.Nandhiya.</h4>
+                        <div class="mt-3 text-gray-600 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-blue-500"></i>
+                            <span>+91 9976506626</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Faculties Section -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold text-blue-700 mb-4">Faculties</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center transition-shadow hover:shadow-xl">
+                        <img src="https://placehold.co/100x100/A855F7/FFFFFF?text=V.P" alt="Ms.V.Piriyanka" class="card-image">
+                        <h4 class="font-bold text-lg text-gray-900 mt-2">Ms.V.Piriyanka.</h4>
+                        <div class="mt-3 text-gray-600 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-blue-500"></i>
+                            <span>+91 9363630130</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center transition-shadow hover:shadow-xl">
+                        <img src="https://placehold.co/100x100/A855F7/FFFFFF?text=S.Y" alt="Dr.S.Yamunadevi" class="card-image">
+                        <h4 class="font-bold text-lg text-gray-900 mt-2">Dr.S.Yamunadevi.</h4>
+                        <div class="mt-3 text-gray-600 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-blue-500"></i>
+                            <span>+91 9942663067</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center transition-shadow hover:shadow-xl">
+                        <img src="https://placehold.co/100x100/A855F7/FFFFFF?text=S.J" alt="Mr.S.Janarthan" class="card-image">
+                        <h4 class="font-bold text-lg text-gray-900 mt-2">Mr.S.Janarthan.</h4>
+                        <div class="mt-3 text-gray-600 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-blue-500"></i>
+                            <span>+91 9344668801</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center transition-shadow hover:shadow-xl">
+                        <img src="https://placehold.co/100x100/A855F7/FFFFFF?text=R.K" alt="Ms.R.Kalpana" class="card-image">
+                        <h4 class="font-bold text-lg text-gray-900 mt-2">Ms.R.Kalpana.</h4>
+                        <div class="mt-3 text-gray-600 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-blue-500"></i>
+                            <span>+91 9943356364</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center transition-shadow hover:shadow-xl">
+                        <img src="https://placehold.co/100x100/A855F7/FFFFFF?text=S.S" alt="Dr.S.Swetha" class="card-image">
+                        <h4 class="font-bold text-lg text-gray-900 mt-2">Dr.S.Swetha.</h4>
+                        <div class="mt-3 text-gray-600 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-blue-500"></i>
+                            <span>+91 9788226862</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center transition-shadow hover:shadow-xl">
+                        <img src="https://placehold.co/100x100/A855F7/FFFFFF?text=S.K" alt="Ms.S.Keerthana" class="card-image">
+                        <h4 class="font-bold text-lg text-gray-900 mt-2">Ms.S.Keerthana.</h4>
+                        <div class="mt-3 text-gray-600 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-blue-500"></i>
+                            <span>+91 8870756287</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
