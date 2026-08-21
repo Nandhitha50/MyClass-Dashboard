@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" id="htmlRoot" class="<%= user.dark_mode?'dark':'' %>
+<html lang="en" id="htmlRoot" class="<%= user.dark_mode?'dark':'' %>">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Timetable – MyClass</title>
+<link rel="stylesheet" href="/app.css">
+<title>Timetable – ClassMate+</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={darkMode:'class'}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -21,8 +22,9 @@
 <body class="bg-gray-100 dark:bg-slate-900 min-h-screen">
 
 <nav class="bg-blue-600 dark:bg-slate-800 px-4 py-3 text-white flex justify-between items-center shadow-md sticky top-0 z-50">
-  <a href="/collegedashboard1" class="text-base font-bold flex items-center gap-2"><i class="fas fa-chalkboard-teacher"></i> MyClass</a>
+  <a href="/collegedashboard1" class="text-base font-bold flex items-center gap-2"><i class="fas fa-chalkboard-teacher"></i> ClassMate+</a>
   <div class="flex items-center gap-1.5">
+    <button type="button" class="sidebar-toggle p-2 hover:bg-blue-500 rounded-lg transition" onclick="document.body.classList.toggle('sidebar-hidden')" title="Hide or reveal sidebar"><i class="fas fa-sidebar"></i><span class="hide-label">Hide</span><span class="reveal-label">Reveal</span></button>
     <a href="/announcements" class="relative p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition">
       <i class="fas fa-bell"></i>
       <% if((user.unread_ann||0)>0){ %><span class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold blink"><%= user.unread_ann %></span><% } %>
@@ -35,7 +37,7 @@
 <div class="flex flex-col md:flex-row">
   <aside class="bg-white dark:bg-slate-800 w-full md:w-52 shadow-md border-r border-gray-100 dark:border-slate-700 p-3 flex flex-col gap-0.5 md:sticky md:top-[52px] md:h-[calc(100vh-52px)] md:overflow-y-auto flex-shrink-0">
     <div class="text-center mb-3 pt-1">
-      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-1.5 text-white font-bold shadow"><%= user.sname.charAt(0).toUpperCase() %></div>
+      <div class="w-11 h-11 rounded-xl overflow-hidden bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-1.5 text-white font-bold shadow"><% if(user.profile_pic){ %><img src="/uploads/<%= user.profile_pic %>" alt="Profile photo" class="w-full h-full object-cover"><% } else { %><%= user.sname.charAt(0).toUpperCase() %><% } %></div>
       <p class="font-bold text-gray-800 dark:text-slate-100 text-xs truncate px-1"><%= user.sname %></p>
       <p class="text-xs text-gray-400 dark:text-slate-500"><%= user.branch %> · Sem <%= user.semester %></p>
     </div>
@@ -46,6 +48,7 @@
     <a href="/assignment" class="nav-link"><i class="fas fa-tasks w-4 text-center"></i>Assignments</a>
     <a href="/home_work" class="nav-link"><i class="fas fa-pen w-4 text-center"></i>Homework</a>
     <a href="/notes" class="nav-link"><i class="fas fa-book w-4 text-center"></i>Notes</a>
+    <a href="/syllabus" class="nav-link"><i class="fas fa-book-open w-4 text-center"></i>Syllabus</a>
     <a href="/exams" class="nav-link"><i class="fas fa-file-alt w-4 text-center"></i>Exams</a>
     <a href="/event" class="nav-link"><i class="fas fa-calendar-alt w-4 text-center"></i>Events</a>
     <a href="/time_table" class="nav-link active"><i class="fas fa-table w-4 text-center"></i>Timetable</a>
@@ -72,11 +75,62 @@
         <span class="text-sm text-gray-500 dark:text-slate-400 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg shadow-sm border border-gray-100 dark:border-slate-700">
           Today: <span class="font-semibold text-blue-600 dark:text-blue-400"><%= ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][today] %></span>
         </span>
-        <button onclick="clearAll()" class="text-xs text-red-400 hover:text-red-600 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg shadow-sm border border-gray-100 dark:border-slate-700 transition">
-          <i class="fas fa-trash mr-1"></i>Clear All
+        <% if(user.type==='faculty'){ %>
+        <button type="button" onclick="openEditor({}, '<%= days[Math.max(0, today-1)] || 'Monday' %>', 1)" class="text-xs text-white bg-blue-600 hover:bg-blue-700 px-3 py-1.5 rounded-lg shadow-sm transition">
+          <i class="fas fa-edit mr-1"></i>Edit timetable
         </button>
+        <% } %>
       </div>
     </div>
+
+    <% if(toast){ %><div class="p-3 rounded-xl text-sm border <%= toast.type==='success'?'bg-green-50 border-green-200 text-green-700':'bg-red-50 border-red-200 text-red-700' %>"><%= toast.msg %></div><% } %>
+
+    <% if(user.type==='faculty'){ %>
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-5 border border-blue-100 dark:border-slate-700 space-y-4">
+      <form action="/time_table" method="GET" class="flex flex-col md:flex-row gap-3 items-end">
+        <label class="text-xs text-gray-500">Branch
+          <select name="branch" class="mt-1 w-full p-2.5 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 rounded-xl text-sm">
+            <% (branchOptions || []).forEach(branchOpt => { %>
+              <option value="<%= branchOpt %>" <%= branchOpt === selectedBranch ? 'selected' : '' %>><%= branchOpt %></option>
+            <% }) %>
+          </select>
+        </label>
+        <label class="text-xs text-gray-500">Semester
+          <select name="semester" class="mt-1 w-full p-2.5 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 rounded-xl text-sm">
+            <% (semesterOptions || []).forEach(semOpt => { %>
+              <option value="<%= semOpt %>" <%= Number(semOpt) === Number(selectedSemester) ? 'selected' : '' %>>Sem <%= semOpt %></option>
+            <% }) %>
+          </select>
+        </label>
+        <button class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg"><i class="fas fa-filter mr-1"></i>Show timetable</button>
+      </form>
+
+      <h3 class="font-bold text-gray-700 dark:text-slate-200"><i class="fas fa-file-excel text-green-600 mr-2"></i>Import Timetable</h3>
+      <form action="/time_table/import" method="POST" enctype="multipart/form-data" class="flex flex-col gap-3">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+          <label class="text-xs text-gray-500">Branch
+            <select name="branch" required class="mt-1 w-full p-2.5 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 rounded-xl text-sm">
+              <% (branchOptions || []).forEach(branchOpt => { %>
+                <option value="<%= branchOpt %>" <%= branchOpt === selectedBranch ? 'selected' : '' %>><%= branchOpt %></option>
+              <% }) %>
+            </select>
+          </label>
+          <label class="text-xs text-gray-500">Semester
+            <select name="semester" required class="mt-1 w-full p-2.5 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 rounded-xl text-sm">
+              <% (semesterOptions || []).forEach(semOpt => { %>
+                <option value="<%= semOpt %>" <%= Number(semOpt) === Number(selectedSemester) ? 'selected' : '' %>>Sem <%= semOpt %></option>
+              <% }) %>
+            </select>
+          </label>
+          <label class="text-xs text-gray-500">Excel or CSV file
+            <input type="file" name="timetable_file" accept=".xlsx,.xls,.csv" required class="block mt-1 text-sm w-full">
+          </label>
+        </div>
+        <button class="bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2 rounded-lg w-fit"><i class="fas fa-upload mr-1"></i>Import</button>
+      </form>
+      <p class="text-xs text-gray-400 mt-2">Required columns: Branch, Semester, Day, Period, Subject. Optional: Section, Start Time, End Time, Subject Code, Faculty, Room.</p>
+    </div>
+    <% } %>
 
     <!-- Day Tabs -->
     <div class="flex gap-2 overflow-x-auto pb-1" id="dayTabs">
@@ -97,18 +151,22 @@
           <span class="text-xs opacity-75"><%= periods.length %> periods</span>
         </div>
         <div class="divide-y divide-gray-100 dark:divide-slate-700">
-          <% periods.forEach((p,pi)=>{ %>
-          <div class="slot flex items-center gap-3 px-4 py-3 hover:bg-blue-50 dark:hover:bg-blue-900/10 cursor-pointer group" onclick="editSlot(this)">
+          <% periods.forEach((p,pi)=>{ const entry=(entries||[]).find(e=>e.day===d && Number(e.period)===pi+1); %>
+          <div class="slot flex items-center gap-3 px-4 py-3 hover:bg-blue-50 dark:hover:bg-blue-900/10 group">
             <div class="w-24 flex-shrink-0">
               <p class="text-xs font-semibold text-gray-500 dark:text-slate-400"><%= p %></p>
               <p class="text-xs text-gray-400 dark:text-slate-500">Period <%= pi+1 %></p>
             </div>
             <div class="flex-grow min-w-0">
-              <div class="slot-content text-sm font-medium text-gray-400 dark:text-slate-500 italic">Click to add subject</div>
-              <input class="slot-input hidden w-full text-sm p-1.5 border border-blue-300 dark:border-blue-600 rounded-lg outline-none focus:ring-2 focus:ring-blue-400 bg-white dark:bg-slate-900 dark:text-slate-100" type="text" placeholder="Subject name / Free period" onblur="saveSlot(this)">
+              <% if(entry){ %>
+              <div class="text-sm font-semibold text-gray-800 dark:text-slate-100"><%= entry.subject %> <span class="text-xs text-gray-400"><%= entry.subject_code ? '('+entry.subject_code+')' : '' %></span></div>
+              <div class="text-xs text-gray-400"><%= entry.start_time || p %><%= entry.room ? ' · Room '+entry.room : '' %><%= entry.faculty ? ' · '+entry.faculty : '' %></div>
+              <% } else { %><div class="text-sm font-medium text-gray-400 dark:text-slate-500 italic">Free period</div><% } %>
             </div>
             <div class="w-7 h-7 rounded-lg <%= slotColors[pi%slotColors.length] %> flex items-center justify-center text-xs font-bold flex-shrink-0 opacity-70 group-hover:opacity-100"><%= pi+1 %></div>
-            <i class="fas fa-edit text-gray-300 dark:text-slate-600 text-xs group-hover:text-blue-400 transition flex-shrink-0"></i>
+            <% if(user.type==='faculty'){ %>
+            <button type="button" onclick="openEditorById(<%= entry ? entry.id : 'null' %>, '<%= d %>', <%= pi+1 %>)" class="text-gray-300 dark:text-slate-600 text-xs hover:text-blue-400 transition flex-shrink-0" title="Edit timetable slot"><i class="fas fa-edit"></i></button>
+            <% } %>
           </div>
           <% }) %>
         </div>
@@ -116,14 +174,25 @@
     </div>
     <% }) %>
 
-    <p class="text-xs text-center text-gray-400 dark:text-slate-500 pb-2">
-      <i class="fas fa-info-circle mr-1"></i>Click any slot to edit · Saved automatically in your browser
-    </p>
+    <p class="text-xs text-center text-gray-400 dark:text-slate-500 pb-2"><i class="fas fa-info-circle mr-1"></i><%= user.type==='faculty'?'Use Edit to update a slot. Changes are shared with matching students.':'This timetable is managed by your faculty.' %></p>
   </main>
 </div>
+<% if(user.type==='faculty'){ %>
+<div id="editor" class="hidden fixed inset-0 bg-black/40 items-center justify-center p-4">
+  <form action="/time_table/save" method="POST" class="bg-white dark:bg-slate-800 rounded-2xl p-5 w-full max-w-lg space-y-3">
+    <h3 class="font-bold text-gray-800 dark:text-slate-100">Edit Timetable Slot</h3>
+    <input type="hidden" name="day" id="editDay"><input type="hidden" name="period" id="editPeriod">
+    <div class="grid grid-cols-2 gap-3"><label class="text-xs text-gray-500">Branch<input name="branch" id="editBranch" required class="mt-1 w-full p-2 border rounded-lg"></label><label class="text-xs text-gray-500">Semester<input name="semester" id="editSemester" type="number" min="1" max="10" required class="mt-1 w-full p-2 border rounded-lg"></label></div>
+    <div class="grid grid-cols-2 gap-3"><label class="text-xs text-gray-500">Start time<input name="start_time" id="editStart" class="mt-1 w-full p-2 border rounded-lg"></label><label class="text-xs text-gray-500">End time<input name="end_time" id="editEnd" class="mt-1 w-full p-2 border rounded-lg"></label></div>
+    <div class="grid grid-cols-2 gap-3"><label class="text-xs text-gray-500">Subject<input name="subject" id="editSubject" required class="mt-1 w-full p-2 border rounded-lg"></label><label class="text-xs text-gray-500">Subject code<input name="subject_code" id="editCode" class="mt-1 w-full p-2 border rounded-lg"></label></div>
+    <div class="grid grid-cols-2 gap-3"><label class="text-xs text-gray-500">Faculty<input name="faculty" id="editFaculty" class="mt-1 w-full p-2 border rounded-lg"></label><label class="text-xs text-gray-500">Room<input name="room" id="editRoom" class="mt-1 w-full p-2 border rounded-lg"></label></div>
+    <div class="flex gap-2"><button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold">Save change</button><button type="button" onclick="closeEditor()" class="bg-gray-200 px-4 py-2 rounded-lg text-sm">Cancel</button></div>
+  </form>
+</div>
+<% } %>
 <script>
 const DAYS = <%= days.length %>;
-const PERIODS = <%= periods.length %>;
+const TIMETABLE_ENTRIES = <%- JSON.stringify(entries||[]) %>;
 
 function showDay(i){
   for(let d=0;d<DAYS;d++) document.getElementById('day'+d).classList.toggle('hidden', d!==i);
@@ -136,55 +205,20 @@ function showDay(i){
   });
 }
 
-function editSlot(el){
-  const content = el.querySelector('.slot-content');
-  const input   = el.querySelector('.slot-input');
-  content.classList.add('hidden');
-  input.classList.remove('hidden');
-  input.value = content.dataset.val || '';
-  input.focus();
-  input.select();
+function openEditor(entry, day, period){
+  document.getElementById('editor').classList.replace('hidden','flex');
+  document.getElementById('editDay').value=day; document.getElementById('editPeriod').value=period;
+  document.getElementById('editBranch').value=entry.branch||'<%= selectedBranch || user.branch || '' %>';
+  document.getElementById('editSemester').value=entry.semester||'<%= selectedSemester || user.semester || '' %>';
+  document.getElementById('editStart').value=entry.start_time||''; document.getElementById('editEnd').value=entry.end_time||'';
+  document.getElementById('editSubject').value=entry.subject||''; document.getElementById('editCode').value=entry.subject_code||'';
+  document.getElementById('editFaculty').value=entry.faculty||''; document.getElementById('editRoom').value=entry.room||'';
 }
-
-function saveSlot(input){
-  const content = input.parentElement.querySelector('.slot-content');
-  const v = input.value.trim();
-  content.dataset.val = v;
-  content.textContent = v || 'Click to add subject';
-  content.className = 'slot-content text-sm font-medium ' + (v ? 'text-gray-800 dark:text-slate-100' : 'text-gray-400 dark:text-slate-500 italic');
-  input.classList.add('hidden');
-  content.classList.remove('hidden');
-  const idx = Array.from(document.querySelectorAll('.slot-input')).indexOf(input);
-  if(v) localStorage.setItem('myclass_tt_'+idx, v);
-  else  localStorage.removeItem('myclass_tt_'+idx);
+function openEditorById(id, day, period){
+  const entry = id === null ? {} : (TIMETABLE_ENTRIES.find(item => Number(item.id) === Number(id)) || {});
+  openEditor(entry, day, period);
 }
-
-function clearAll(){
-  if(!confirm('Clear the entire timetable?')) return;
-  document.querySelectorAll('.slot-input').forEach((inp,i)=>{
-    localStorage.removeItem('myclass_tt_'+i);
-    const content = inp.parentElement.querySelector('.slot-content');
-    content.dataset.val = '';
-    content.textContent = 'Click to add subject';
-    content.className = 'slot-content text-sm font-medium text-gray-400 dark:text-slate-500 italic';
-  });
-}
-
-// Restore from localStorage on load
-document.querySelectorAll('.slot-input').forEach((inp,i)=>{
-  const saved = localStorage.getItem('myclass_tt_'+i);
-  if(saved){
-    const content = inp.parentElement.querySelector('.slot-content');
-    content.dataset.val = saved;
-    content.textContent = saved;
-    content.className = 'slot-content text-sm font-medium text-gray-800 dark:text-slate-100';
-  }
-});
-
-// Enter key saves slot
-document.querySelectorAll('.slot-input').forEach(inp=>{
-  inp.addEventListener('keydown', e=>{ if(e.key==='Enter') inp.blur(); if(e.key==='Escape'){ inp.value=inp.parentElement.querySelector('.slot-content').dataset.val||''; inp.blur(); } });
-});
+function closeEditor(){ document.getElementById('editor').classList.replace('flex','hidden'); }
 </script>
 </body>
 </html>

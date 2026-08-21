@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" id="htmlRoot" class="<%= user.dark_mode?'dark':'' %>
+<html lang="en" id="htmlRoot" class="<%= user.dark_mode?'dark':'' %>">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Exams – MyClass</title>
+<link rel="stylesheet" href="/app.css">
+<title>Exams – ClassMate+</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={darkMode:'class'}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -21,8 +22,9 @@
 <body class="bg-gray-100 dark:bg-slate-900 min-h-screen">
 
 <nav class="bg-blue-600 dark:bg-slate-800 px-4 py-3 text-white flex justify-between items-center shadow-md sticky top-0 z-50">
-  <a href="/collegedashboard1" class="text-base font-bold flex items-center gap-2"><i class="fas fa-chalkboard-teacher"></i> MyClass</a>
+  <a href="/collegedashboard1" class="text-base font-bold flex items-center gap-2"><i class="fas fa-chalkboard-teacher"></i> ClassMate+</a>
   <div class="flex items-center gap-1.5">
+    <button type="button" class="sidebar-toggle p-2 hover:bg-blue-500 rounded-lg transition" onclick="document.body.classList.toggle('sidebar-hidden')" title="Hide or reveal sidebar"><i class="fas fa-sidebar"></i><span class="hide-label">Hide</span><span class="reveal-label">Reveal</span></button>
     <a href="/announcements" class="relative p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition">
       <i class="fas fa-bell"></i>
       <% if((user.unread_ann||0)>0){ %><span class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold blink"><%= user.unread_ann %></span><% } %>
@@ -35,7 +37,7 @@
 <div class="flex flex-col md:flex-row">
   <aside class="bg-white dark:bg-slate-800 w-full md:w-52 shadow-md border-r border-gray-100 dark:border-slate-700 p-3 flex flex-col gap-0.5 md:sticky md:top-[52px] md:h-[calc(100vh-52px)] md:overflow-y-auto flex-shrink-0">
     <div class="text-center mb-3 pt-1">
-      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-1.5 text-white font-bold shadow"><%= user.sname.charAt(0).toUpperCase() %></div>
+      <div class="w-11 h-11 rounded-xl overflow-hidden bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-1.5 text-white font-bold shadow"><% if(user.profile_pic){ %><img src="/uploads/<%= user.profile_pic %>" alt="Profile photo" class="w-full h-full object-cover"><% } else { %><%= user.sname.charAt(0).toUpperCase() %><% } %></div>
       <p class="font-bold text-gray-800 dark:text-slate-100 text-xs truncate px-1"><%= user.sname %></p>
       <p class="text-xs text-gray-400 dark:text-slate-500"><%= user.branch %> · Sem <%= user.semester %></p>
     </div>
@@ -46,6 +48,7 @@
     <a href="/assignment" class="nav-link"><i class="fas fa-tasks w-4 text-center"></i>Assignments</a>
     <a href="/home_work" class="nav-link"><i class="fas fa-pen w-4 text-center"></i>Homework</a>
     <a href="/notes" class="nav-link"><i class="fas fa-book w-4 text-center"></i>Notes</a>
+    <a href="/syllabus" class="nav-link"><i class="fas fa-book-open w-4 text-center"></i>Syllabus</a>
     <a href="/exams" class="nav-link active"><i class="fas fa-file-alt w-4 text-center"></i>Exams</a>
     <a href="/event" class="nav-link"><i class="fas fa-calendar-alt w-4 text-center"></i>Events</a>
     <a href="/time_table" class="nav-link"><i class="fas fa-table w-4 text-center"></i>Timetable</a>
@@ -82,11 +85,11 @@
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div>
           <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Course Code</label>
-          <input type="text" name="course_code" required placeholder="CS301" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+          <select name="course_code" id="examCourse" required onchange="fillCourse('examCourse','examCourseName','examBranch','examSemester')" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400"><option value="">Select course</option><% (courseOptions||[]).forEach(c=>{ %><option value="<%= c.course_code %>" data-name="<%= c.course_name %>" data-branch="<%= c.branch %>" data-semester="<%= c.semester %>"><%= c.course_code %> - <%= c.course_name %> (Sem <%= c.semester %>)</option><% }) %></select>
         </div>
         <div>
           <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Course Name</label>
-          <input type="text" name="course_name" required placeholder="Operating Systems" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+          <input type="text" name="course_name" id="examCourseName" readonly required placeholder="Select a course" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none">
         </div>
         <div>
           <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Exam Type</label>
@@ -125,8 +128,8 @@
         <div>
           <label class="block text-xs font-medium text-gray-600 dark:text-slate-300 mb-1">Branch / Semester</label>
           <div class="flex gap-1">
-            <input type="text" name="branch" value="<%= user.branch %>" placeholder="all" class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
-            <input type="text" name="semester" value="<%= user.semester %>" placeholder="all" class="w-16 p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-400">
+            <input type="text" name="branch" id="examBranch" value="<%= user.branch %>" readonly required class="w-full p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none">
+            <select name="semester" id="examSemester" required onchange="filterExamCourses()" class="w-28 p-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm bg-white dark:bg-slate-900 dark:text-slate-100 outline-none"><% [...new Set((courseOptions||[]).map(c=>Number(c.semester)))].sort((a,b)=>a-b).forEach(option=>{ %><option value="<%= option %>" <%= Number(option)===Number(user.semester)?'selected':'' %>>Sem <%= option %></option><% }) %></select>
           </div>
         </div>
       </div>
@@ -207,5 +210,15 @@
   <% } %>
   </main>
 </div>
+<script>
+function filterExamCourses(){
+  const semester=document.getElementById('examSemester').value;
+  const select=document.getElementById('examCourse');
+  Array.from(select.options).forEach(option=>{ option.hidden=option.value && option.dataset.semester!==semester; });
+  if(select.selectedOptions[0]?.hidden){ select.value=''; document.getElementById('examCourseName').value=''; }
+}
+function fillCourse(selectId,nameId,branchId,semesterId){const option=document.getElementById(selectId).selectedOptions[0];if(!option)return;document.getElementById(nameId).value=option.dataset.name||'';document.getElementById(branchId).value=option.dataset.branch||'';document.getElementById(semesterId).value=option.dataset.semester||'';}
+filterExamCourses();
+</script>
 </body>
 </html>

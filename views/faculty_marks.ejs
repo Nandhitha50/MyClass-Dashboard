@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot" class="<%= user.dark_mode?'dark':'' %>">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="stylesheet" href="/app.css">
+<title>Student Marks - ClassMate+</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>tailwind.config={darkMode:'class'}</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+*{font-family:'Poppins',sans-serif;box-sizing:border-box}
+.nav-link{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:#374151;text-decoration:none;font-size:.8rem;transition:all .2s}
+.nav-link:hover,.nav-link.active{background:#dbeafe;color:#1d4ed8}
+.dark .nav-link{color:#94a3b8}
+.dark .nav-link:hover,.dark .nav-link.active{background:#1e293b;color:#3b82f6}
+.nav-section{font-size:.65rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.07em;padding:8px 10px 2px;margin-top:4px}
+.dark .nav-section{color:#475569}
+</style>
+</head>
+<body class="bg-gray-100 dark:bg-slate-900 min-h-screen">
+<nav class="bg-blue-600 dark:bg-slate-800 px-4 py-3 text-white flex justify-between items-center shadow-md sticky top-0 z-50">
+  <a href="/collegedashboard1" class="text-base font-bold flex items-center gap-2"><i class="fas fa-chalkboard-teacher"></i> ClassMate+</a>
+  <div class="flex items-center gap-1.5">
+    <button type="button" class="sidebar-toggle p-2 hover:bg-blue-500 rounded-lg transition" onclick="document.body.classList.toggle('sidebar-hidden')" title="Hide or reveal sidebar"><i class="fas fa-sidebar"></i><span class="hide-label">Hide</span><span class="reveal-label">Reveal</span></button>
+    <a href="/announcements" class="relative p-2 hover:bg-blue-500 rounded-lg transition"><i class="fas fa-bell"></i><% if((user.unread_ann||0)>0){ %><span class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold"><%= user.unread_ann %></span><% } %></a>
+    <a href="/profile" class="p-2 hover:bg-blue-500 rounded-lg transition"><i class="fas fa-user-circle"></i></a>
+    <a href="/logout" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded-lg text-sm font-medium">Logout</a>
+  </div>
+</nav>
+<div class="flex flex-col md:flex-row">
+  <aside class="bg-white dark:bg-slate-800 w-full md:w-52 shadow-md border-r border-gray-100 dark:border-slate-700 p-3 flex flex-col gap-0.5 md:sticky md:top-[52px] md:h-[calc(100vh-52px)] md:overflow-y-auto flex-shrink-0">
+    <div class="text-center mb-3 pt-1"><div class="w-11 h-11 rounded-xl overflow-hidden bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-1.5 text-white font-bold shadow"><% if(user.profile_pic){ %><img src="/uploads/<%= user.profile_pic %>" alt="Profile photo" class="w-full h-full object-cover"><% } else { %><%= user.sname.charAt(0).toUpperCase() %><% } %></div><p class="font-bold text-gray-800 dark:text-slate-100 text-xs truncate px-1"><%= user.sname %></p><p class="text-xs text-gray-400 dark:text-slate-500"><%= user.branch %> · Sem <%= user.semester %></p></div>
+    <p class="nav-section">Main</p>
+    <a href="/collegedashboard1" class="nav-link"><i class="fas fa-home w-4 text-center"></i>Dashboard</a>
+    <a href="/announcements" class="nav-link"><i class="fas fa-bullhorn w-4 text-center"></i>Announcements</a>
+    <p class="nav-section">Academics</p>
+    <a href="/assignment" class="nav-link"><i class="fas fa-tasks w-4 text-center"></i>Assignments</a>
+    <a href="/home_work" class="nav-link"><i class="fas fa-pen w-4 text-center"></i>Homework</a>
+    <a href="/notes" class="nav-link"><i class="fas fa-book w-4 text-center"></i>Notes</a>
+    <a href="/syllabus" class="nav-link"><i class="fas fa-book-open w-4 text-center"></i>Syllabus</a>
+    <a href="/exams" class="nav-link"><i class="fas fa-file-alt w-4 text-center"></i>Exams</a>
+    <a href="/event" class="nav-link"><i class="fas fa-calendar-alt w-4 text-center"></i>Events</a>
+    <a href="/time_table" class="nav-link"><i class="fas fa-table w-4 text-center"></i>Timetable</a>
+    <p class="nav-section">Faculty Tools</p>
+    <a href="/attendance" class="nav-link"><i class="fas fa-calendar-check w-4 text-center text-green-500"></i>Attendance</a>
+    <a href="/marks" class="nav-link active"><i class="fas fa-star-half-alt w-4 text-center text-purple-500"></i>Internal Marks</a>
+    <a href="/cgpa" class="nav-link"><i class="fas fa-chart-line w-4 text-center text-indigo-500"></i>CGPA</a>
+    <a href="/report" class="nav-link"><i class="fas fa-print w-4 text-center"></i>Report</a>
+    <p class="nav-section">More</p>
+    <a href="/contact" class="nav-link"><i class="fas fa-address-book w-4 text-center"></i>Contact</a>
+    <a href="/profile" class="nav-link"><i class="fas fa-user-cog w-4 text-center"></i>Profile</a>
+  </aside>
+<main class="flex-grow p-4 md:p-6 space-y-5 min-w-0">
+  <div class="flex justify-between items-center flex-wrap gap-3">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-star-half-alt text-purple-600"></i> Student Internal Marks</h1>
+      <p class="text-sm text-gray-500 mt-1">Manage your assigned courses and view marks entered by students.</p>
+    </div>
+    <a href="/attendance" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold"><i class="fas fa-calendar-check mr-1"></i> Attendance</a>
+  </div>
+
+  <% if(toast){ %>
+    <div class="rounded-lg border px-4 py-3 text-sm <%= toast.type==='success'?'bg-green-50 border-green-200 text-green-700':'bg-red-50 border-red-200 text-red-700' %>"><%= toast.msg %></div>
+  <% } %>
+
+  <form method="GET" action="/marks" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-4 flex flex-wrap items-end gap-3">
+    <div><label class="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">Branch</label><select name="branch" onchange="this.form.submit()" class="p-2 border rounded-lg bg-white dark:bg-slate-900 dark:text-slate-100"><% (availableBranches||[]).forEach(option=>{ %><option value="<%= option %>" <%= option===selectedBranch?'selected':'' %>><%= option %></option><% }) %></select></div>
+    <div><label class="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">Semester</label><select name="semester" onchange="this.form.submit()" class="p-2 border rounded-lg bg-white dark:bg-slate-900 dark:text-slate-100"><% (availableSemesters||[]).forEach(option=>{ %><option value="<%= option %>" <%= Number(option)===Number(selectedSemester)?'selected':'' %>>Semester <%= option %></option><% }) %></select></div>
+    <div><label class="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">Course</label><select name="course" class="p-2 border rounded-lg bg-white dark:bg-slate-900 dark:text-slate-100"><option value="">All courses</option><% (facultyCourses||[]).forEach(course=>{ %><option value="<%= course.course_code %>" <%= course.course_code===selectedCourse?'selected':'' %>><%= course.course_code %> - <%= course.course_name %></option><% }) %></select></div>
+    <div class="flex-grow min-w-48"><label class="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">Search student</label><input name="search" value="<%= search||'' %>" placeholder="Name or register number" class="w-full p-2 border rounded-lg bg-white dark:bg-slate-900 dark:text-slate-100"></div>
+    <button class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-semibold"><i class="fas fa-filter mr-1"></i>Filter</button>
+    <a href="/marks" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold">Clear</a>
+  </form>
+
+  <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+    <h2 class="font-bold text-gray-800 mb-4"><i class="fas fa-plus-circle text-blue-600 mr-2"></i>Add Course</h2>
+    <form action="/attendance/setup" method="POST" class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+      <label class="text-sm text-gray-600">Course Code
+        <input name="course_code" required placeholder="CS201" class="mt-1 w-full p-2 border rounded-lg">
+      </label>
+      <label class="text-sm text-gray-600">Course Name
+        <input name="course_name" required placeholder="Data Structures" class="mt-1 w-full p-2 border rounded-lg">
+      </label>
+      <label class="text-sm text-gray-600">Branch
+        <input name="branch" required value="<%= user.branch || '' %>" class="mt-1 w-full p-2 border rounded-lg uppercase">
+      </label>
+      <label class="text-sm text-gray-600">Semester
+        <input name="semester" type="number" min="1" max="10" required value="<%= user.semester || '' %>" class="mt-1 w-full p-2 border rounded-lg">
+      </label>
+      <button class="md:col-span-4 md:w-fit bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-semibold text-sm"><i class="fas fa-save mr-1"></i>Save Course</button>
+    </form>
+  </section>
+
+  <% if(facultyCourses.length===0){ %>
+    <section class="bg-white rounded-xl shadow-sm p-10 text-center text-gray-500">Add a course above to view its student marks.</section>
+  <% } else { %>
+    <% facultyCourses.forEach(course => { const courseRows=facultyMarkRows.filter(r=>r.course_code.toUpperCase()===course.course_code.toUpperCase()); %>
+    <section class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="bg-purple-700 text-white px-5 py-3 flex justify-between items-center gap-3">
+        <div><h2 class="font-bold"><%= course.course_name %></h2><p class="text-xs text-purple-200"><%= course.course_code %> · <%= course.branch %> · Semester <%= course.semester %></p></div>
+        <span class="text-xs"><%= courseRows.length %> students</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full">
+          <thead class="bg-purple-50"><tr>
+            <th class="p-3 text-left text-xs font-semibold text-gray-600">Student</th>
+            <th class="p-3 text-center text-xs font-semibold text-gray-600">Test 1</th>
+            <th class="p-3 text-center text-xs font-semibold text-gray-600">Test 2</th>
+            <th class="p-3 text-center text-xs font-semibold text-gray-600">Test 3</th>
+            <th class="p-3 text-center text-xs font-semibold text-gray-600">Best 2 Avg</th>
+            <th class="p-3 text-center text-xs font-semibold text-gray-600">Status</th>
+          </tr></thead>
+          <tbody>
+          <% courseRows.forEach((row,index)=>{ const scores=[row.test1,row.test2,row.test3].sort((a,b)=>b-a); const avg=(scores[0]+scores[1])/2; %>
+            <tr class="border-b <%= index%2===0?'':'bg-gray-50' %>">
+              <td class="p-3"><p class="font-semibold text-sm text-gray-800"><%= row.sname %></p><p class="text-xs text-gray-400 font-mono"><%= row.regnum %></p></td>
+              <td class="p-3 text-center text-sm"><%= row.id ? row.test1 : '-' %></td>
+              <td class="p-3 text-center text-sm"><%= row.id ? row.test2 : '-' %></td>
+              <td class="p-3 text-center text-sm"><%= row.id ? row.test3 : '-' %></td>
+              <td class="p-3 text-center font-semibold"><%= row.id ? avg.toFixed(1) : '-' %></td>
+              <td class="p-3 text-center"><span class="text-xs px-2 py-1 rounded-full <%= row.id?'bg-green-100 text-green-700':'bg-gray-100 text-gray-500' %>"><%= row.id?'Entered':'Not entered' %></span></td>
+            </tr>
+          <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <% }) %>
+  <% } %>
+</main>
+</div>
+</body>
+</html>

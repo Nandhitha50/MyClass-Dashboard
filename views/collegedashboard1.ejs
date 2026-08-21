@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" id="htmlRoot" class="<%= user.dark_mode?'dark':'' %>
+<html lang="en" id="htmlRoot" class="<%= user.dark_mode?'dark':'' %>">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Dashboard – MyClass</title>
+<link rel="stylesheet" href="/app.css">
+<title>Dashboard – ClassMate+</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={darkMode:'class'}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -21,8 +22,9 @@
 <body class="bg-gray-100 dark:bg-slate-900 min-h-screen">
 
 <nav class="bg-blue-600 dark:bg-slate-800 px-4 py-3 text-white flex justify-between items-center shadow-md sticky top-0 z-50">
-  <a href="/collegedashboard1" class="text-base font-bold flex items-center gap-2"><i class="fas fa-chalkboard-teacher"></i> MyClass</a>
+  <a href="/collegedashboard1" class="text-base font-bold flex items-center gap-2"><i class="fas fa-chalkboard-teacher"></i> ClassMate+</a>
   <div class="flex items-center gap-1.5">
+    <button type="button" class="sidebar-toggle p-2 hover:bg-blue-500 rounded-lg transition" onclick="document.body.classList.toggle('sidebar-hidden')" title="Hide or reveal sidebar"><i class="fas fa-sidebar"></i><span class="hide-label">Hide</span><span class="reveal-label">Reveal</span></button>
     <a href="/announcements" class="relative p-2 hover:bg-blue-500 dark:hover:bg-slate-700 rounded-lg transition">
       <i class="fas fa-bell"></i>
       <% if((user.unread_ann||0)>0){ %><span class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold blink"><%= user.unread_ann %></span><% } %>
@@ -35,7 +37,7 @@
 <div class="flex flex-col md:flex-row">
   <aside class="bg-white dark:bg-slate-800 w-full md:w-52 shadow-md border-r border-gray-100 dark:border-slate-700 p-3 flex flex-col gap-0.5 md:sticky md:top-[52px] md:h-[calc(100vh-52px)] md:overflow-y-auto flex-shrink-0">
     <div class="text-center mb-3 pt-1">
-      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-1.5 text-white font-bold shadow"><%= user.sname.charAt(0).toUpperCase() %></div>
+      <div class="w-11 h-11 rounded-xl overflow-hidden bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-1.5 text-white font-bold shadow"><% if(user.profile_pic){ %><img src="/uploads/<%= user.profile_pic %>" alt="Profile photo" class="w-full h-full object-cover"><% } else { %><%= user.sname.charAt(0).toUpperCase() %><% } %></div>
       <p class="font-bold text-gray-800 dark:text-slate-100 text-xs truncate px-1"><%= user.sname %></p>
       <p class="text-xs text-gray-400 dark:text-slate-500"><%= user.branch %> · Sem <%= user.semester %></p>
     </div>
@@ -46,6 +48,7 @@
     <a href="/assignment" class="nav-link"><i class="fas fa-tasks w-4 text-center"></i>Assignments</a>
     <a href="/home_work" class="nav-link"><i class="fas fa-pen w-4 text-center"></i>Homework</a>
     <a href="/notes" class="nav-link"><i class="fas fa-book w-4 text-center"></i>Notes</a>
+    <a href="/syllabus" class="nav-link"><i class="fas fa-book-open w-4 text-center"></i>Syllabus</a>
     <a href="/exams" class="nav-link"><i class="fas fa-file-alt w-4 text-center"></i>Exams</a>
     <a href="/event" class="nav-link"><i class="fas fa-calendar-alt w-4 text-center"></i>Events</a>
     <a href="/time_table" class="nav-link"><i class="fas fa-table w-4 text-center"></i>Timetable</a>
@@ -63,6 +66,7 @@
   </aside>
 
   <main class="flex-grow p-4 md:p-6 space-y-5 min-w-0">
+
 <!-- Welcome Banner -->
     <div class="fade-up bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white rounded-2xl p-5 shadow-xl relative overflow-hidden">
       <div class="absolute inset-0 opacity-10 pointer-events-none">
@@ -72,7 +76,7 @@
       <div class="relative flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
         <div>
           <h2 class="text-xl md:text-2xl font-extrabold">Hey, <%= user.sname.split(' ')[0] %>! 👋</h2>
-          <p class="text-blue-200 text-xs mt-0.5"><%= user.branch %> · Semester <%= user.semester %> · <%= user.regnum %></p>
+          <p class="text-blue-200 text-xs mt-0.5"><%= user.type==='faculty' ? selectedBranch : user.branch %> · Semester <%= user.type==='faculty' ? selectedSemester : user.semester %> · <%= user.regnum %></p>
           <p class="text-blue-300 text-xs mt-0.5"><i class="far fa-calendar-alt mr-1"></i><%= new Date().toDateString() %></p>
         </div>
         <div class="flex gap-2 flex-wrap">
@@ -115,6 +119,18 @@
           <div class="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-900/40 flex items-center justify-center text-green-600 dark:text-green-400 flex-shrink-0 text-base"><i class="fas fa-calendar-check"></i></div>
           <div><p class="text-xs font-bold text-gray-700 dark:text-slate-200">Attendance</p><p class="text-xs text-gray-400">Track %</p></div>
         </a>
+        <a href="/assignment" class="stat-card bg-white dark:bg-slate-800 rounded-2xl p-3.5 shadow-sm flex items-center gap-3 border border-gray-100 dark:border-slate-700 hover:border-blue-300">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-blue-600 dark:text-blue-400 flex-shrink-0 text-base"><i class="fas fa-tasks"></i></div>
+          <div><p class="text-xs font-bold text-gray-700 dark:text-slate-200">Assignments</p><p class="text-xs text-gray-400">Manage work</p></div>
+        </a>
+        <a href="/notes" class="stat-card bg-white dark:bg-slate-800 rounded-2xl p-3.5 shadow-sm flex items-center gap-3 border border-gray-100 dark:border-slate-700 hover:border-indigo-300">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center text-indigo-600 dark:text-indigo-400 flex-shrink-0 text-base"><i class="fas fa-book"></i></div>
+          <div><p class="text-xs font-bold text-gray-700 dark:text-slate-200">Notes</p><p class="text-xs text-gray-400">Upload material</p></div>
+        </a>
+        <a href="/time_table" class="stat-card bg-white dark:bg-slate-800 rounded-2xl p-3.5 shadow-sm flex items-center gap-3 border border-gray-100 dark:border-slate-700 hover:border-amber-300">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-amber-600 dark:text-amber-400 flex-shrink-0 text-base"><i class="fas fa-table"></i></div>
+          <div><p class="text-xs font-bold text-gray-700 dark:text-slate-200">Timetable</p><p class="text-xs text-gray-400">Manage slots</p></div>
+        </a>
         <a href="/marks" class="stat-card bg-white dark:bg-slate-800 rounded-2xl p-3.5 shadow-sm flex items-center gap-3 border border-gray-100 dark:border-slate-700 hover:border-purple-300">
           <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center text-purple-600 dark:text-purple-400 flex-shrink-0 text-base"><i class="fas fa-star-half-alt"></i></div>
           <div><p class="text-xs font-bold text-gray-700 dark:text-slate-200">Marks</p><p class="text-xs text-gray-400">Internal calc</p></div>
@@ -132,14 +148,6 @@
 
     <!-- Main Stats Row -->
     <div class="fade-up grid grid-cols-2 xl:grid-cols-4 gap-3">
-      <a href="/assignment" class="stat-card bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm flex items-center gap-3 border border-gray-100 dark:border-slate-700">
-        <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-xl flex-shrink-0"><i class="fas fa-tasks"></i></div>
-        <div><p class="text-2xl font-bold text-gray-800 dark:text-slate-100"><%= totalAssignments %></p><p class="text-xs text-gray-500 dark:text-slate-400">Assignments</p></div>
-      </a>
-      <a href="/notes" class="stat-card bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm flex items-center gap-3 border border-gray-100 dark:border-slate-700">
-        <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-blue-600 dark:text-blue-400 text-xl flex-shrink-0"><i class="fas fa-book"></i></div>
-        <div><p class="text-2xl font-bold text-gray-800 dark:text-slate-100"><%= totalNotes %></p><p class="text-xs text-gray-500 dark:text-slate-400">Notes</p></div>
-      </a>
       <a href="/event" class="stat-card bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm flex items-center gap-3 border border-gray-100 dark:border-slate-700">
         <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-amber-500 dark:text-amber-400 text-xl flex-shrink-0"><i class="fas fa-calendar-alt"></i></div>
         <div><p class="text-2xl font-bold text-gray-800 dark:text-slate-100"><%= totalEvents %></p><p class="text-xs text-gray-500 dark:text-slate-400">Events</p></div>
@@ -155,6 +163,7 @@
         <div><p class="text-2xl font-bold text-gray-800 dark:text-slate-100"><%= totalHomework %></p><p class="text-xs text-gray-500 dark:text-slate-400">Homework</p></div>
       </a>
       <% } %>
+
     </div>
 
     <!-- Progress (students only) -->
@@ -198,13 +207,13 @@
     <!-- Faculty submission overview -->
     <% if(user.type==='faculty' && assignmentStats && assignmentStats.length>0){ %>
     <div class="fade-up bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-5 border border-gray-100 dark:border-slate-700">
-      <h3 class="font-bold text-gray-700 dark:text-slate-200 text-sm mb-4 flex items-center gap-2"><i class="fas fa-users text-blue-500"></i> Submission Overview</h3>
+      <h3 class="font-bold text-gray-700 dark:text-slate-200 text-sm mb-4 flex items-center gap-2"><i class="fas fa-users text-blue-500"></i> Student Progress &amp; Submission Status</h3>
       <div class="space-y-2">
         <% assignmentStats.forEach(a=>{ const pct=a.total>0?Math.round((a.subCount/a.total)*100):0; %>
         <div>
           <div class="flex justify-between text-xs mb-1">
             <span class="text-gray-700 dark:text-slate-200 font-medium truncate mr-2"><%= a.title %></span>
-            <span class="font-bold <%= pct>=80?'text-green-600':pct>=50?'text-yellow-500':'text-red-500' %> flex-shrink-0"><%= a.subCount %>/<%= a.total %></span>
+            <span class="font-bold <%= pct>=80?'text-green-600':pct>=50?'text-yellow-500':'text-red-500' %> flex-shrink-0"><%= a.subCount %> submitted · <%= Math.max(0, a.total-a.subCount) %> pending</span>
           </div>
           <div class="h-2 bg-gray-200 dark:bg-slate-600 rounded-full overflow-hidden">
             <div class="h-full rounded-full <%= pct>=80?'bg-green-500':pct>=50?'bg-yellow-400':'bg-red-400' %>" style="width:<%= pct %>%"></div>
@@ -233,9 +242,9 @@
                 <% if(done){ %><i class="fas fa-check-circle text-green-500 text-xs flex-shrink-0"></i><% } %>
                 <%= a.title %>
               </p>
-              <p class="text-xs text-gray-400"><%= a.course_name %></p>
+              <p class="text-xs text-gray-400"><%= a.course_name %><% if(user.type==='faculty'){ %> · <%= a.course_code %><% } %></p>
             </div>
-            <% if(done){ %>
+            <% if(user.type!=='faculty' && done){ %>
               <span class="text-xs text-green-600 font-bold flex-shrink-0">✓ Done</span>
             <% } else { %>
               <span class="text-xs font-bold flex-shrink-0 <%= days<=2?'text-red-600':'text-yellow-600' %>"><%= days<=0?'Overdue!':days+'d left' %></span>
@@ -316,7 +325,7 @@
         </div>
         <% if(recentNotes&&recentNotes.length>0){ %>
         <ul class="space-y-1.5">
-          <% recentNotes.slice(0,4).forEach(n=>{ const read=submittedNotes.has(String(n.sno)); %>
+            <% recentNotes.slice(0,4).forEach(n=>{ const read=user.type!=='faculty' && submittedNotes.has(String(n.sno)); %>
           <li class="flex justify-between items-center border-l-4 <%= read?'border-green-300 bg-green-50 dark:bg-green-900/10':'border-blue-300 bg-blue-50 dark:bg-blue-900/10' %> pl-3 py-2 rounded-xl">
             <div class="min-w-0 mr-2">
               <p class="font-semibold text-gray-800 dark:text-slate-100 text-xs truncate flex items-center gap-1">
@@ -325,7 +334,7 @@
               </p>
               <p class="text-xs text-gray-400"><%= n.course_name %></p>
             </div>
-            <a href="/uploads/<%= n.material %>" target="_blank" class="text-blue-500 flex-shrink-0 hover:text-blue-700"><i class="fas fa-download text-sm"></i></a>
+            <a href="/uploads/<%= n.material %>" target="_blank" rel="noopener noreferrer" class="text-blue-500 flex-shrink-0 hover:text-blue-700"><i class="fas fa-eye text-sm"></i></a>
           </li>
           <% }) %>
         </ul>
@@ -338,10 +347,11 @@
 
     <!-- Bottom Feature Tiles -->
     <div class="fade-up grid grid-cols-2 sm:grid-cols-4 gap-3 pb-2">
-      <a href="/attendance" class="bg-gradient-to-br from-green-500 to-teal-600 text-white rounded-2xl p-4 text-center shadow-md hover:opacity-90 transition">
-        <i class="fas fa-calendar-check text-2xl mb-1 block"></i>
-        <p class="text-xs font-bold">Attendance</p>
-        <p class="text-xs opacity-70 mt-0.5">Track your %</p>
+      <a href="/assignment" class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-2xl p-4 text-center shadow-md hover:opacity-90 transition">
+        <i class="fas fa-tasks text-2xl mb-1 block"></i><p class="text-xs font-bold">Assignments</p><p class="text-xs opacity-70 mt-0.5">Manage work</p>
+      </a>
+      <a href="/time_table" class="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-2xl p-4 text-center shadow-md hover:opacity-90 transition">
+        <i class="fas fa-table text-2xl mb-1 block"></i><p class="text-xs font-bold">Timetable</p><p class="text-xs opacity-70 mt-0.5">Manage slots</p>
       </a>
       <a href="/cgpa" class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-2xl p-4 text-center shadow-md hover:opacity-90 transition">
         <i class="fas fa-chart-line text-2xl mb-1 block"></i>
